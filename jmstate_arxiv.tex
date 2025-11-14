@@ -1,0 +1,1803 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+]{article}
+
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{textcomp} % provide euro and other symbols
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\setcounter{secnumdepth}{5}
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.58,0.85,0.30}{\textbf{\colorbox[rgb]{0.30,0.12,0.14}{#1}}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.31,0.63,0.31}{#1}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.65,0.15,0.64}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.60,0.41,0.00}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.65,0.15,0.64}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.63,0.31}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.63,0.63,0.65}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.89,0.34,0.29}{\textit{#1}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.60,0.41,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.65,0.15,0.64}{#1}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.65,0.15,0.64}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.60,0.41,0.00}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.89,0.34,0.29}{#1}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.96,0.28,0.28}{\underline{#1}}}
+\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.25,0.47,0.95}{\textbf{#1}}}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.60,0.41,0.00}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.25,0.47,0.95}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.31,0.63,0.31}{#1}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.77,0.36,0.00}{#1}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.65,0.15,0.64}{#1}}
+\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.22,0.23,0.26}{#1}}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.65,0.15,0.64}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.15,0.68,0.38}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.65,0.15,0.64}{#1}}
+\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.16,0.50,0.73}{\colorbox[rgb]{0.08,0.19,0.26}{#1}}}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.00,0.52,0.74}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.85,0.27,0.33}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.63,0.31}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.89,0.34,0.29}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.85,0.27,0.33}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.85,0.27,0.33}{#1}}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+\usepackage{arxiv}
+\usepackage{orcidlink}
+\usepackage{amsmath}
+\usepackage[T1]{fontenc}
+\AtBeginDocument{\hypersetup{pdftitle={jmstate, a Flexible Python Package for Multi-State Joint Modeling}}}
+\usepackage{natbib}
+\usepackage{amsmath, amssymb, graphicx}
+\usepackage{amsfonts}
+\usepackage{subcaption}
+\usepackage{dsfont}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{amsthm}
+\newtheorem{assumption}{Assumption}
+\newtheorem{example}{Example}
+\newtheorem{remark}{Remark}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\makeatletter
+\@ifpackageloaded{tcolorbox}{}{\usepackage[skins,breakable]{tcolorbox}}
+\makeatother
+\makeatletter
+\@ifundefined{shadecolor}{\definecolor{shadecolor}{rgb}{.97, .97, .97}}{}
+\makeatother
+\makeatletter
+\@ifundefined{codebgcolor}{\definecolor{codebgcolor}{HTML}{f8f8f8}}{}
+\makeatother
+\makeatletter
+\ifdefined\Shaded\renewenvironment{Shaded}{\begin{tcolorbox}[breakable, enhanced, colback={codebgcolor}, frame hidden, boxrule=0pt, sharp corners]}{\end{tcolorbox}}\fi
+\makeatother
+
+\usepackage[]{natbib}
+\bibliographystyle{plainnat}
+\usepackage{bookmark}
+
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same} % disable monospaced font for URLs
+\hypersetup{
+  pdftitle={, a Flexible Python Package for Multi-State Joint Modeling},
+  pdfauthor={Félix Laplante; Christophe Ambroise; Estelle Kuhn; Sarah Lemler},
+  pdfkeywords={joint modeling, multi-state processes, longitudinal
+data, survival analysis, stochastic gradient descent, dynamic
+prediction, Python library},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\newcommand{\runninghead}{A Preprint }
+\title{\texttt{jmstate}, a Flexible Python Package for Multi-State Joint
+Modeling}
+\def\asep{\\\\\\ } % default: all authors on same column
+\def\asep{\And }
+\author{\textbf{Félix Laplante}\\MaIAGE\\Université Paris-Saclay,
+INRAE\\\\\href{mailto:felixlaplante0@proton.me}{felixlaplante0@proton.me}\asep\textbf{Christophe
+Ambroise}\\Laboratoire de Mathématiques et Modélisation
+d'Evry\\Université Paris-Saclay, CNRS, Univ
+Evry\\\\\href{mailto:christophe.ambroise@univ-evry.fr}{christophe.ambroise@univ-evry.fr}\asep\textbf{Estelle
+Kuhn}\\MaIAGE\\Université Paris-Saclay,
+INRAE\\\\\href{mailto:estelle.kuhn@inrae.fr}{estelle.kuhn@inrae.fr}\asep\textbf{Sarah
+Lemler}\\Mathématiques et Informatique pour la Complexité et les
+Systèmes\\Université Paris-Saclay,
+CentraleSupélec\\\\\href{mailto:sarah.lemler@centralesupelec.fr}{sarah.lemler@centralesupelec.fr}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Classical joint modeling approaches often rely on competing risks or
+recurrent event formulations to account for complex real-world processes
+involving evolving longitudinal markers and discrete event occurrences.
+However, these frameworks typically capture only limited aspects of the
+underlying event dynamics.
+
+Multi-state joint models offer a more flexible alternative by
+representing full event histories through a network of possible
+transitions, including recurrent cycles and terminal absorptions, all
+potentially influenced by longitudinal covariates.
+
+In this paper, we propose a general framework that unifies longitudinal
+biomarker modeling with multi-state event processes defined on arbitrary
+directed graphs. Our approach accommodates both Markovian and
+semi-Markovian transition structures, and extends classical joint models
+by coupling nonlinear mixed-effects longitudinal submodels with
+multi-state survival processes via shared latent structures.
+
+We derive the full likelihood and develop scalable inference procedures
+based on stochastic gradient descent. Furthermore, we introduce a
+dynamic prediction framework, enabling individualized risk assessments
+along complex state-transition trajectories.
+
+To facilitate reproducibility and dissemination, we provide an
+open-source Python library \texttt{jmstate} implementing the proposed
+methodology, available on
+\href{https://pypi.org/project/jmstate/}{PyPI}. Simulation experiments
+and a biomedical case study demonstrate the flexibility and performance
+of the framework in representing complex longitudinal and multi-state
+event dynamics. The full Python notebooks used to reproduce the
+experiments as well as the source code of this paper are available on
+\href{https://gitlab.com/felixlaplante0/jmstate-paper/}{GitLab}.
+\end{abstract}
+{\bfseries \emph Keywords}
+\def\sep{\textbullet\ }
+joint modeling \sep multi-state processes \sep longitudinal
+data \sep survival analysis \sep stochastic gradient
+descent \sep dynamic prediction \sep 
+Python library
+
+
+
+\newpage
+
+\section{Introduction} \label{sec:introduction}
+
+Joint modeling of longitudinal and time-to-event data has become an
+essential tool of modern biostatistics \citep{papageorgiou2019overview},
+particularly for dynamic prediction in clinical applications. Classical
+joint models typically couple a longitudinal biomarker process with a
+single time-to-event outcome \citep{rizopoulos2012joint}, allowing for
+the integration of biological knowledge and individual heterogeneity via
+shared latent structures. However, many real-world processes involve
+multiple possible outcomes, intermediate stages, or recurrent events,
+which cannot be fully captured by a single-event framework
+\citep{KrolMauguen2017}. In such settings, multi-state models provide a
+more flexible approach \citep{ferrer2016joint}.
+
+Multi-state models represent an overall joint process of clinical course
+as a series of discrete stages or health states that occur sequentially
+\citep{lovblom2024modeling}. In biostatistics, these models are widely
+used for survival and reliability analysis, allowing for a richer and
+more accurate representation by capturing alternative paths to an event
+of interest, intermediate events, and progressive disease. Key
+components of multi-state models include transition intensity functions,
+which denote the instantaneous risk of moving from one state to another,
+and transition probability functions, which describe the probability of
+transition over longer intervals. Often, these models assume the Markov
+property, where future transitions depend only on the current state,
+simplifying the transition intensity functions
+\citep{asanjarani2022estimation}.
+
+However, semi-Markov processes extend this by allowing future
+probability transitions to depend on the sojourn time, with the clock
+resetting after each transition.
+
+The link between multi-state models and joint models arises when a
+multi-state process is integrated as a component within a broader joint
+modeling framework . While multi-state models, such as those described
+in the ``sequential state framework'' primarily focus on movements
+between discrete states, joint models operate under a ``parallel
+trajectory framework'' that combines a longitudinal process with a
+time-to-event process.
+
+The model proposed by Ferrer et al.~\citep*{ferrer2016joint} exemplifies
+this link by presenting a joint model for a longitudinal process (e.g.,
+Prostate-Specific Antigen measurements) and a multi-state process (e.g.,
+clinical progressions in prostate cancer). These two sub-models are
+interconnected by shared random effects, allowing the model to account
+for the correlation between the continuous longitudinal biomarker
+trajectory and the discrete transitions between health states.
+
+Several software packages have been developed in R and Python to fit
+joint models that combine longitudinal and time-to-event data. The
+\texttt{JMbayes} package \citep{jmbayes2016} offers a Bayesian
+implementation of joint models using Markov chain Monte Carlo (MCMC)
+methods. Its successor, \texttt{JMbayes2} \citep{jmbayes22024}, extends
+this framework to accommodate more complex data structures, such as
+multiple longitudinal outcomes, nonlinear trajectories, and competing
+risks. Another popular R package, \texttt{joineR} \citep{joineR2018},
+enables joint modeling of repeated measurements and survival outcomes,
+based on the methodology introduced by \cite{williamson2008}. In the
+Python ecosystem, the \texttt{flash} package \citep{nguyen2024flash}
+provides a scalable joint modeling approach tailored to high-dimensional
+settings, exploiting sparse association patterns between longitudinal
+and survival processes.
+
+Despite the richness of these tools, none currently supports joint
+models in the multi-state framework with nonlinear longitudinal
+modeling. In this work, we build on the approach of Ferrer et
+al.~\citep*{ferrer2016joint} and introduce \texttt{jmstate}, a Python
+package for joint modeling of nonlinear longitudinal and multi-state
+time-to-event data. The underlying model of \texttt{jmstate}
+incorporates a linear mixed-effects submodel for the longitudinal
+biomarker and a multi-state process for the event history, linked
+through shared random effects as in \citep*{ferrer2016joint}.
+
+The model we propose operates on an arbitrary directed graph, enabling
+representation of complex state transitions and recurrent events. We
+derive the full likelihood for the nonlinear joint model, introduce an
+efficient stochastic approximation inference method, and develop dynamic
+prediction tools. To illustrate its practical relevance, we conduct both
+a simulation study and a synthetic biomedical case study using the
+\texttt{jmstate} PyPI package.
+
+This paper is organized as follows. Section \ref{sec:background}
+presents background on joint modeling frameworks and multi-state
+processes. Section \ref{sec:model} introduces the proposed multi-state
+joint model, detailing its likelihood formulation and inference
+strategies. Section \ref{sec:prediction} develops dynamic prediction
+tools. Section \ref{sec:inference} details efficient inference methods
+based on stochastic approximation. Section \ref{sec:implementation}
+provides implementation details. Section \ref{sec:experiments}
+exemplifies the use of \textbf{jmstate} though a simulation study while
+Section \ref{sec:paquid} illustrates the use of \texttt{jmstate} on data
+from the PAQUID cohort. Finally, Section \ref{sec:conclusion} concludes
+with a discussion of the main strengths, limitations, and future
+directions of this work.
+
+\section{Background} \label{sec:background}
+
+\subsection{Notations}
+
+Each individual \(i\), where \(i=1, \ldots, n\), is observed at times
+\(t_{ij}\), where \(j=1, \ldots, n_i\). \(n_i\) is the number of
+observations for an individual \(i\). The biomarker values at these
+times are denoted by \(Y_{ij} \in \mathbb{R}^d\), where \(d\) is the
+number of biomarkers. Each individual also has a set of covariates
+\(X_i \in \mathbb{R}^k\), which may include demographic or clinical
+characteristics.
+
+\subsection{Standard Joint Modeling Framework}
+
+Joint modeling frameworks are essential to link longitudinal and
+time-to-event data for more accurate dynamic predictions. The standard
+framework \citep{rizopoulos2012joint, rizopoulos2011dynamic} consists
+of:
+
+\begin{itemize}
+    \item \textbf{Mixed-Effects for Longitudinal Data.} The longitudinal process $Y_{ij}$ for subject $i$ at time $t_{ij}$ is typically modeled as:
+    $$
+    Y_{ij} = h(t_{ij}, \psi_i) + \epsilon_{ij}, \quad \psi_i = f(\gamma, X_i, b_i),
+    $$
+    where $\gamma$ are the population parameters, $b_i$ are individual random effects, and $\epsilon_{ij}$ is a random measurement error term. It is usually assumed to be Gaussian with zero mean. The functions $h$ and $f$ can be nonlinear, capturing complex within-subject trajectories and between-subject variability. In practice, $h$ is often a linear predictor of the biomarker values, while $f$ may represent a nonlinear function of the random effects.
+
+Both $h$ and $f$ may be nonlinear, allowing flexible modeling of complex biomarker dynamics. Typical choices include:
+\begin{itemize}
+  \item $h(t, \psi_i) = \psi_{i1} + \psi_{i2} t + \psi_{i3} t^2$ (polynomial growth),
+  \item $h(t, \psi_i) = \psi_{i1} \exp(-\psi_{i2} t)$ (exponential decay),
+  \item $f(\gamma, X_i, b_i) = \gamma X_i + b_i$ \citep{davidian2003nonlinear}, $\gamma + b_i$, or $\exp(\gamma + b_i)$ for log-normally distributed parameters.
+\end{itemize}
+    \item \textbf{Cox-Based Survival Modeling.} The survival process is described by a hazard function incorporating the current (and possibly historical) longitudinal process and baseline covariates:
+    $$
+    \lambda_i(t \mid X_i, \mathcal{H}_i(t)) = \lambda_0(t) \exp\left( \alpha\, g(t, \psi_i) + \beta X_i \right),
+    $$
+    where $\mathcal{H}_i(t)$ is the information that would be provided by knowing the "true trajectory" of the longitudinal biomarker process, that is, $\mathcal{H}_i(t) = \{ (u, h(u, \psi_i)) : 0 \leq u \leq t \}$ and $g(\cdot)$ links the biomarker trajectory to the hazard, with $\alpha$ et $\beta$ as association parameters. The baseline hazard $\lambda_0(t)$ may be parametric or semiparametric with a spline basis representation \citep{andrinopoulou2018improved}.
+
+    \item \textbf{Prior distribution.} A prior has to be specified for the latent variables $b_i$. Here, we assume it to be Gaussian with zero mean: $\mathcal{N}(0, Q)$ but other prior distributions can be considered.
+\end{itemize}
+
+In joint modeling frameworks, the longitudinal process is linked to the
+time-to-event component through a function \(g\) of the underlying
+trajectory. Several choices for \(g\) have been proposed, depending on
+the hypothesized biological mechanism. Current examples include
+\citep{papageorgiou2019overview,mauff2023extensions}:
+
+\begin{itemize}
+  \item $g(t, \psi_i) = h(t, \psi_i)$: direct effect of the current biomarker level,
+  \item $g(t, \psi_i) = \frac{\partial}{\partial t} h(t, \psi_i)$: effect of the biomarker slope (rate of change),
+  \item $g(t, \psi_i) = \int_0^t h(w, \psi_i) \, dw$: cumulative exposure.
+\end{itemize}
+
+This joint framework not only captures the dynamics of longitudinal
+biomarkers but also leverages their predictive power to inform survival
+outcomes, enabling dynamic, individualized risk predictions
+\citep{rizopoulos2011dynamic, ibrahim2010basic}.
+
+Moreover, in order to derive an expression for the marginal (joint)
+likelihood, joint modeling typically requires the following independence
+assumptions \citep{rizopoulos2012joint}:
+
+\begin{assumption} \label{ass:indep-latent}
+The latent variables $(b_i)_i$ are independent across individuals.
+\end{assumption}
+\begin{assumption} \label{ass:indep-biomarker}
+The observed markers $(Y_{ij})_{ij}$ are independent conditionally on $(b_i)_i$.
+\end{assumption}
+\begin{assumption} \label{ass:indep-transition}
+The occurrence times $(T_i^*)_i$ are independent conditionally on $(b_i)_i$.
+\end{assumption}
+\begin{assumption} \label{ass:indep-transition-biomarker}
+The occurrence times $(T_i^*)_i$ and the observed markers $(Y_{ij})_{ij}$ are mutually independent conditionally on $(b_i)_i$.
+\end{assumption}
+\begin{assumption} \label{ass:censoring}
+The censoring times $(C_i)_i$ are independent and noninformative: conditional on $(b_i)_i$ (and possibly covariates), $(C_i)_i$ is independent of both the event times $(T_i^*)_i$ and the longitudinal measurements $(Y_{ij})_{ij}$.
+\end{assumption}
+
+These assumptions facilitate the derivation of the marginal likelihood
+by allowing the decomposition of the joint distribution into manageable
+components. They ensure that the latent variables capture all relevant
+dependencies between the longitudinal and survival processes, enabling
+efficient estimation and inference.
+
+\subsection{Multi-State Markov Processes}
+
+A \textit{multi-state stochastic process} is defined as a process
+\(S(t)\) for \(t \geq 0\), where \(S(t)\) can take a finite number of
+values (states), often labeled \(1, 2, \dots, p\). Quantities of
+interest typically include the probability of being in a certain state
+at a given time and the distribution of first passage times.
+
+A \textit{Markov process} (or continuous-time Markov chain) is a
+specific class of multi-state models in which future transitions between
+states \textit{depend only upon the current state}. This
+\textit{Markov property} means the process is \textit{memoryless}. A key
+consequence is that the duration spent in any state follows an
+\textit{exponential distribution}, implying a constant hazard rate for
+leaving that state \citep{jackson2011multi,putter2007competing}.
+
+However, the Markov assumption can be unrealistic in many real-world
+applications. For example, in the study of human sleep stages, sojourn
+times often do not follow an exponential distribution
+\citep{dong2008non, roever2010statistical}, and in the case of chronic
+diseases such as AIDS, the risk of disease progression can depend on the
+time elapsed since infection \citep{andersen1999multi}. To address these
+limitations, \textit{semi-Markov processes} (SMPs) were introduced,
+which allow for arbitrary distributions of sojourn times while retaining
+the Markov property for the embedded discrete-time chain. This
+flexibility makes SMPs suitable for modeling complex disease progression
+and patient recovery scenarios \citep{putter2007competing}.
+
+\subsection{Multi-State Semi-Markov Processes}
+
+\textit{Multi-state semi-Markov processes} (MSMPs) offer a natural
+generalization by allowing the distribution of sojourn times to be
+arbitrary.
+
+In an MSMP, the process is defined by a directed graph \(G=(V,E)\),
+where \(V\) represents the set of states and \(E\) the set of possible
+transitions. The transition intensities \(\lambda_{k'|k}(t \mid t_0)\)
+from state \(k\) to state \(k'\) at time \(t\), given entry time
+\(t_0\). The sojourn time in state \(k\) is not restricted to an
+exponential distribution, allowing for more realistic modeling of the
+time spent in each state.
+
+MSMPs have been widely applied in a range of disciplines. In
+reliability, they are used to modeling degradation and repair processes
+\citep{limnios2001semi}. In biomedical studies, they have proven useful
+for analyzing illness-death models or disease progression with
+non-exponential transitions
+\citep{commenges2006likelihood, fiocco2008modelling}. Applications in
+finance also exist, where semi-Markovian dynamics can model credit
+rating migrations or economic regimes \citep{luciano2006semi}. In these
+contexts, MSMPs retain the Markov property in the embedded jump chain
+while offering increased realism through flexible dwell time modeling.
+
+From a methodological standpoint, MSMPs extend estimation strategies
+developed for Markov models, such as maximum likelihood or Bayesian
+inference, and can accommodate interval-censored or misclassified data
+\citep{frydman2005estimation}. This makes them a powerful and general
+tool for multi-state event history analysis.
+
+While both joint models and multi-state models offer powerful tools,
+they primarily address different facets of disease progression and have
+complementary strengths. Multi-state models excel at understanding the
+sequence and timing of discrete events, while joint models are adept at
+modeling continuous biomarker trajectories and their associations with
+event outcomes for dynamic prediction. The complexity of real-world
+diseases often necessitates a more integrated approach that can leverage
+the strengths of both frameworks. For instance, in prostate cancer,
+multiple types of relapse may occur successively (a multi-state
+process), and their risk is influenced by the dynamics of longitudinal
+biomarkers like PSA.
+
+\subsection{Joint Models and Multi-State Processes}
+
+Previous research has initiated such integration, with models like the
+one proposed by Ferrer et al.~\citep*{ferrer2016joint}, which combines a
+\textbf{linear} mixed sub-model for longitudinal data with a multi-state
+sub-model using shared random effects. This model enables the
+simultaneous analysis of \textit{repeated measurements of a biomarker}
+(the longitudinal process, e.g., PSA levels) and the
+\textit{times of transitions between multiple health states} (the
+multi-state process). It explicitly accounts for the link between these
+two correlated processes and uses information from the biomarker
+dynamics to explain or predict clinical progression events. The
+multi-state sub-model assumes a \textit{non-homogeneous Markov process}
+for the clinical progression, meaning that the future of the process
+depends only on the current state (Markov property) and the time elapsed
+since study entry (non-homogeneous property).
+
+Although Ferrer et al.~\citep{ferrer2016joint} note that their joint
+modeling framework could be adapted to semi-Markov processes in other
+contexts, their primary application to prostate cancer progression
+assumes a non-homogeneous Markov multi-state process. Consequently, the
+model does not explicitly incorporate the effect of time spent
+\textit{within} a particular state on the instantaneous risk of
+transitioning out of that state, beyond the overall follow-up time from
+study entry.
+
+While this prior work has managed to combine multi-state and joint
+models in particular applications, these models typically rely on a
+linear mixed model for the biomarker and impose a specific directed
+acyclic graph (DAG) structure through their likelihood decomposition,
+which restricts the types of dependency structures they can represent.
+As a result, limitations remain in their generalizability, flexibility,
+and the scalability of inference. In what follows, we propose a more
+general framework defined on arbitrary directed graphs (not restricted
+to acyclic forms) that accommodates both Markov and semi-Markov
+assumptions and allows nonlinear longitudinal submodels.
+
+\section{Extending Multi-State Joint Models} \label{sec:model}
+
+Joint models traditionally focus on a single time-to-event outcome,
+which limits their ability to represent complex disease trajectories
+involving multiple intermediate and recurrent events. To address this
+limitation, we extend the classical nonlinear joint modeling framework
+to incorporate multi-state processes, enabling the joint analysis of
+longitudinal biomarkers and transitions between multiple health states.
+This is achieved by introducing a directed graph structure
+\(G = (V, E)\), which encodes all permissible transitions and supports
+both Markov and semi-Markov assumptions.
+
+\subsection{Graph Structure and Example}
+
+Let us consider the illustrative state-transition diagram shown in
+Figure \ref{fig:stategraph}, representing a 4-state process.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{diagrams/stategraph.pdf}
+\caption{Illustration of the 4-state transition graph $G = (V, E)$, including absorbing state 4 (Dead).}
+\label{fig:stategraph}
+\end{figure}
+
+This graph can be encoded by an adjacency matrix \(A = [A_{kk'}]_{kk'}\)
+where \(A_{kk'} = 1\) if a transition from state \(k\) to \(k'\) is
+possible, and 0 otherwise. For the graph in Figure \ref{fig:stategraph},
+the adjacency matrix is: \[
+A =
+\begin{pmatrix}
+0 & 1 & 0 & 1  \\
+0 & 0 & 1 & 1  \\
+0 & 1 & 0 & 1  \\
+0 & 0 & 0 & 0  
+\end{pmatrix}
+\]
+
+Under certain assumptions borrowed from the semi-Markov literature,
+competing and recurrent risks mentioned in the introduction, as well as
+the classical joint model, can be represented using such graphs as
+illustrated in Figure \ref{fig:joint-models}.
+
+\begin{figure}[H]
+\centering
+
+\begin{minipage}{0.31\textwidth}
+\centering
+\textbf{Standard Risk}
+
+\vspace{0.5em}
+
+\includegraphics[width=0.85\textwidth]{diagrams/standardgraph.pdf}
+\end{minipage}
+\hfill
+\begin{minipage}{0.31\textwidth}
+\centering
+\textbf{Competing Risks}
+
+\vspace{0.5em}
+
+\includegraphics[width=0.9\textwidth]{diagrams/competinggraph.pdf}
+\end{minipage}
+\hfill
+\begin{minipage}{0.31\textwidth}
+\centering
+\textbf{Recurrent Risk}
+
+\vspace{0.5em}
+
+\includegraphics[width=\textwidth]{diagrams/recurrentgraph.pdf}
+\end{minipage}
+\caption{Illustration of classical joint modeling approaches: (left) standard risk, (middle) competing risks, and (right) recurrent risk.\label{fig:joint-models}}
+\end{figure}
+
+Such joint modeling offers a flexible framework that extends beyond
+classical approaches and is particularly useful in medical applications.
+
+\subsection{Individual Trajectories and the Markov Assumption}
+
+Each individual \(i\) follows a true trajectory: \[
+\mathcal{T}_i^* = \left( (T_{i0}, S_{i0}), (T_{i1}, S_{i1}), (T_{i2}, S_{i2}), \ldots \right),
+\] where \(T_{il}\) denotes the \(l\)-th transition time and
+\(S_{il} \in V\) the corresponding state. Between transitions, the state
+\(S_i(t)\) is assumed constant.
+
+Only a finite portion of the trajectory is observed, up to a
+right-censoring time \(C_i\): \[
+\big(\mathcal{T}_i, C_i\big) = \Big(\big((T_{i0}, S_{i0}), \dots, (T_{im_i}, S_{im_i})\big), C_i\Big),
+\] where \(m_i(t) = \max \{ l : T_{il} \leq t \}\), and
+\(m_i = m_i(C_i)\) denotes the last observed transition index.
+
+We assume that the process satisfies the (time-inhomogeneous) Markov
+property: \begin{equation} \tag{$\ast$}
+\mathscr{L}\big((T_{i(l+1)}, S_{i(l+1)}) \mid \{(T_{il'}, S_{il'})\}_{l' \leq l}\big)
+= \mathscr{L}\big((T_{i(l+1)}, S_{i(l+1)}) \mid (T_{il}, S_{il})\big).
+\end{equation}
+
+\bigbreak
+
+\begin{remark}
+The transition times are not restricted to be non-negative.
+\end{remark}
+
+\subsection{Transition Intensities and Survival Functions}
+
+Let \((k, k') \in V^2\). The instantaneous risk of transition from state
+\(k\) to state \(k'\) at time \(t\), given entry at time \(t_0\), is
+defined as: \[
+\lambda_i^{k' \mid k}(t \mid t_0) \coloneqq \lim_{\delta \to 0^+} 
+\frac{\mathbb{P}(T_{i(l+1)} \leq t + \delta,\ S_{i(l+1)} = k' \mid T_{i(l+1)} > t,\ T_{il} = t_0,\ S_{il} = k)}{\delta}.
+\]
+
+Summing over all admissible transitions from \(k\), we get the total
+instantaneous risk of leaving state \(k\): \[
+\sum_{s : \, (k, s) \in E} \lambda_i^{s \mid k}(t \mid t_0)
+= \lim_{\delta \to 0^+} \frac{\mathbb{P}(T_{i(l+1)} \leq t + \delta \mid T_{i(l+1)} > t, T_{il} = t_0, S_{il} = k)}{\delta}.
+\]
+
+The cumulative intensity of the transition from \(k\) to \(k'\) is
+defined by: \[
+\Lambda_i^{k' \mid k}(t \mid t_0) = \int_{t_0}^t \lambda_i^{k' \mid k}(w \mid t_0) \, dw,
+\] which leads to the corresponding survival function: \[
+\mathbb{P}(T_{i(l+1)} > t \mid T_{il}, S_{il}) = 
+\exp\left(-\sum_{s : \, (S_{il}, s) \in E} \Lambda_i^{s \mid S_{il}}(t \mid T_{il})\right).
+\]
+
+Conditional transition probabilities are given by: \[
+\mathbb{P}(S_{i(l+1)} \mid T_{i(l+1)}, T_{il}, S_{il}) =
+\frac{\lambda_i^{S_{i(l+1)} \mid S_{il}}(T_{i(l+1)} \mid T_{il})}{\sum_{s : \, (S_{il}, s) \in E} \lambda_i^{s \mid S_{il}}(T_{i(l+1)} \mid T_{il})}.
+\]
+
+Combining both, the joint density is: \[ \label{eq:joint-semi-markov}
+p(T_{i(l+1)}, S_{i(l+1)} \mid T_{il}, S_{il})
+= \lambda_i^{S_{i(l+1)} \mid S_{il}}(T_{i(l+1)} \mid T_{il})\,
+\exp\left(-\sum_{s : \, (S_{il}, s) \in E} \Lambda_i^{s \mid S_{il}}(T_{i(l+1)} \mid T_{il})\right).
+\]
+
+Furthermore, conditionning on the event \(T_{i(j+1)} \geq t\) for some
+known \(t\) can also easily be achieved by using the Chasles relation:
+\[
+\begin{aligned} \label{rel:chasles}
+&\forall u \geq t, \\
+&\mathbb{P}(T_{i(l+1)} > u \mid T_{il}, S_{il}, T_{i(l+1)} > t) = 
+\exp\left(-\sum_{s : \, (S_{il}, s) \in E} \int_t^u \lambda_i^{s \mid S_{il}}(w \mid T_{il}) \, dw\right).
+\end{aligned}
+\]
+
+\subsection{Multi-State Joint Model Specification}
+
+The proposed multi-state joint model with Gaussian prior and
+homoscedastic Gaussian noise is specified by: \[
+\begin{cases}
+Y_{ij} = h(t_{ij}, \psi_i) + \epsilon_{ij}, \\
+\psi_i = f(\gamma, X_i, b_i), \quad b_i \sim \mathcal{N}(0, Q), \quad \epsilon_{ij} \sim \mathcal{N}(0, R), \\
+\lambda_i^{k' \mid k}(t \mid X_i, T_{im_i(t)}, \mathcal{H}_i(t)) =
+\lambda_0^{k' \mid k}(t \mid T_{im_i(t)}) \cdot 
+\exp\big(\alpha^{k' \mid k} g^{k' \mid k}(t, X_i, \psi_i) + \beta^{k' \mid k} X_i\big),
+\end{cases}
+\]
+
+along with the assumptions \ref{ass:indep-latent},
+\ref{ass:indep-biomarker}, and \ref{ass:censoring} as well as the
+following assumptions, analogous to assumptions
+\ref{ass:indep-transition} and \ref{ass:indep-transition-biomarker}:
+
+\begin{assumption} \label{ass:semi-markov}
+Conditionally on $b_i$, the trajectories $\mathcal{T}_i^*$ are independent and satisfy the semi-Markov property $(\ast)$.
+\end{assumption}
+\begin{assumption} \label{ass:indep-semi-markov-biomarker}
+Conditionally on $b_i$, the biomarker process $Y_{ij}$ is independent of the transition process $\mathcal{T}_i^*$.
+\end{assumption}
+
+\subsection{Clock Reset vs. Clock Forward}
+
+Two baseline hazard specifications are commonly used: \[
+\lambda_0^{k' \mid k}(t \mid T_{im_i(t)}) = 
+\begin{cases}
+\lambda_0^{k' \mid k}(t - T_{im_i(t)}) & \text{(clock reset)}, \\
+\lambda_0^{k' \mid k}(t) & \text{(clock forward)}.
+\end{cases}
+\]
+
+The \textit{clock reset} model resets the baseline hazard at each state
+entry and is appropriate when the transition risk depends on time spent
+in the state (\cite{asanjarani2022estimation}). The
+\textit{clock forward} model assumes that risk accumulates with global
+time, ignoring the state entry time.
+
+\subsection{Initial State}
+
+We assume that the initial state \(S_{i0}\) is observed. However, the
+framework could also incorporate a multinomial model for unobserved
+initial states (\cite{yiu2018clustered}).
+
+This flexible framework enables inference on complex event histories,
+leveraging the full trajectory of biomarkers to refine predictions of
+transitions and survival \citep{de2010mstate}.
+
+\subsection{Multi-State Simulation}
+
+In nonlinear joint models with known design and known parameters
+parameters \(\theta = (\gamma, Q, R, \alpha, \beta)\), the occurrence
+times of events conditionally on the latent variables \(b_i\) and the
+covariates \(X_i\) can be easily sampled using the inverse cumulative
+distribution function transform method. This may be achieved through
+bisection or other root-finding algorithms.
+
+The simulation of the transition process \(\mathcal{T}_i^*\)
+conditionally on \(b_i\), \(X_i\), and \((T_{i0}, S_{i0})\) can be
+achieved drawing on the semi-Markov property \ref{ass:semi-markov} by
+considering one transition at a time, according to Algorithm
+\ref{alg:trajcetory-sim}. The algorithme is similar to Gillespie's
+algorithm \citep{gillespie2007stochastic}, and can also include a
+survival condition \(T_{i1} \geq t_i^\text{surv}\) that uses the Chasles
+relation \ref{rel:chasles}.
+
+\begin{algorithm}[H]
+\caption{Simulation of trajectory $i$}
+\label{alg:trajcetory-sim}
+
+\begin{algorithmic}[1]
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\Require subject-specific censoring time $C_i \in \mathbb{R} \cup \{ +\infty \}$; covariates $X_i$; latent variables $b_i$; initial time-state pair $(T_{i0}, S_{i0})$; optional survival condition $T_{i1} \geq t_i^\text{surv}$, defaults to $t_i^\text{surv} = -\infty$.
+\Statex
+\State Initialize $\ell_i \gets 1$, $\mathcal{T}_i \gets \left( (T_{i0}, S_{i0}) \right)$.
+\Statex
+\While{$T_{i(\ell_i-1)} < C_i$ and $\{ s: (S_{i(\ell_i-1)}, s) \in E \} \neq \emptyset$}
+  \For{each $s$ with $(S_{i(\ell_i-1)}, s) \in E$}
+    \State Draw $T_{i\ell_i}^s$ such that
+    \Statex \hspace{\algorithmicindent} \hspace{\algorithmicindent} $-\log \mathbb{P}(T_{i\ell_i}^s > t) 
+    = \int_{T_{i(\ell_i-1)} \vee t_i^\text{surv}}^t \lambda_i^{s \mid S_{i(\ell_i-1)}}(w \mid \theta, X_i, T_{i(\ell_i-1)}, b_i)\, dw,$
+    \Statex \hspace{\algorithmicindent} \hspace{\algorithmicindent} $\forall t \geq T_{i(\ell_i-1)} \vee u.$
+  \EndFor
+  \Statex
+  \State Set $T_{i\ell_i} \gets \min_m T_{i\ell_i}^s$, and $S_{i\ell_i} \gets \arg \min_m T_{i\ell_i}^s$.
+  \State Append $(T_{i\ell_i}, S_{i\ell_i})$ to $\mathcal{T}_i$.
+  \State $\ell_i \gets \ell_i + 1$.
+\EndWhile
+\Statex
+\If{$T_{i(\ell_i-1)} > C_i$}
+  \State Remove the last pair: $\mathcal{T}_i \gets \mathcal{T}_i[:-1]$.
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+
+The proof of the algorithm is provided in Appendix
+\ref{sec:proof-trajectory-sim}.
+
+\section{Dynamic Prediction} \label{sec:prediction}
+
+We now focus on constructing random variables of interest for
+multi-state prediction for a new individual \(i\), such that these
+random variables may be feasibly simulated with Algorithm
+\ref{alg:trajcetory-sim}.
+
+Let \(\tau_i\) be a stopping time adapted to the filtration
+\(\mathcal{F}_{in} = \sigma(T_{i0}, S_{i0}, \dots, T_{in}, S_{in})\),
+and let
+\(\kappa_i = \{ \inf n \in \mathbb{N} : \mathbb{P}(\tau_i = +\infty \mid \mathcal{F}_{in}) = 1 \}\)
+be a second stopping time.
+
+Assume that: \[
+\mathbb{P}(\min(\tau_i, \kappa_i) < +\infty) = 1.
+\]
+
+Here, \(\tau_i\) represents the time at which an event occurs for an
+individual \(i\), while \(\kappa_i\) is the time at which it becomes
+certain that the event will not occur. For instance, if the event of
+interest is patient remission, but the patient dies without remission,
+then \(\tau_i = +\infty\), while \(\kappa_i\) would be finite. As such,
+it is almost surely possible to simulate the trajectory of an individual
+\(i\) up to the time of the event or the time of censoring.
+
+Let \(\xi\) be a function taking values in some space \(\mathbb{Y}\): \[
+\begin{aligned}
+\xi: \quad &(\mathbb{N} \cup \{ +\infty \})^2 \times (\mathbb{R} \times V)^{\mathbb{N}} \longrightarrow \mathbb{Y} \\
+&\tau_i, \kappa_i, \mathcal{T}_i^* \longmapsto \xi(\tau_i, \kappa_i, \mathcal{T}_i^*) = \xi\left(\tau_i, \kappa_i, (T_{il}, S_{il})_{l \leq \min(\tau_i, \kappa_i)}\right)
+\end{aligned}
+\] This function therefore only depends on the beginning of the
+trajectory and not on its entirety. Thus, during simulations, if
+\(\tau_i\) is finite or almost surely infinite after a certain index,
+there is no need to simulate the entire trajectory. Applications
+include, for instance, the distributions of states at any time,
+transition times, return times, sojourn times, hitting times and many
+other quantities. This flexibility is illustrated by Examples
+\ref{ex:state-at-time-t} and \ref{ex:hitting-time}.
+
+\bigbreak
+
+\begin{example}[State at time $t$] \label{ex:state-at-time-t}
+Let $G = (V, E)$ be a directed acyclic graph, $t \in \mathbb{R}$ be a fixed time, and $\mathbb{Y} = V$ be the set of possible states. Let $\tau_i = \inf \{ n \in \mathbb{N} : T_{in} \geq t \text{ or } S_{in} \text{ is absorbing} \}$. Clearly, $\tau_i \leq \operatorname{depth}(G) < +\infty$. Then, take $\xi_t(\tau_i, \kappa_i, \mathcal{T}_i^*) = S_{i\tau_i}$, which corresponds to the state of the individual $i$ at time $t$.
+\end{example}
+
+\bigbreak
+
+\begin{example}[Hitting time] \label{ex:hitting-time}
+Let $G = (V, E)$ be a directed acyclic graph, $\mathbb{A} \subset V$ a non-empty subset of states, and $\mathbb{Y} = \mathbb{R} \cup \{ +\infty \}$. For any two non-empty sets $\mathbb{A}, \, \mathbb{B} \subset V$, we note $\mathbb{A} \rightsquigarrow \mathbb{B}$ if there exists a path from $\mathbb{A}$ to $\mathbb{B}$ in $G$. Let $\tau_i = \inf \{ n \in \mathbb{N} : S_{in} \in \mathbb{A} \}$, with the convention $\inf \emptyset = +\infty$. Then, $\kappa_i = \inf \{ n \in \mathbb{N} : \{ S_{in} \} \not \rightsquigarrow \mathbb{A} \}$ and $\min(\tau_i, \kappa_i) \leq \operatorname{depth}(G) < +\infty$. Finally, $\xi_{\mathbb{A}}(\tau_i, \kappa_i, \mathcal{T}_i^*) = \mathds{1}_{\tau_i < +\infty} T_{i\tau_i} + \mathds{1}_{\tau_i = +\infty} \tau_i$ represents the hitting time for the set $\mathbb{A}$.
+\end{example}
+
+\section{Likelihood and Statistical Inference} \label{sec:inference}
+
+The estimation of model parameters
+\(\theta = (\gamma, Q, R, \alpha, \beta)\) relies on two likelihood
+formulations: the complete-data likelihood
+\(\mathcal{L}_{\text{full}}\), which includes latent variables, and the
+marginal likelihood \(\mathcal{L}_\text{marginal}\), obtained by
+integrating them out: \[
+\mathcal{L}_\text{marginal}(\theta ; X, Y, \mathcal{T}, C) = \int \mathcal{L}_\text{full}(\theta ; ; X, Y, \mathcal{T}, C, b) \,db,
+\] where: \[
+\mathcal{L}_\text{full}(\theta ; ; X, Y, \mathcal{T}, C, b) = \prod_{i=1}^n p(b_i \mid \theta) p(\mathcal{T}_i, C_i \mid \theta, X_i, b_i) \prod_{j=1}^{m_i} p(Y_{ij} \mid \theta, X_i, b_i).
+\]
+
+This expression is very similar to that obtained by
+\cite{rizopoulos2012joint} and is subdivided into three terms:
+
+\begin{description}
+    \item[Prior likelihood:] 
+    $$
+    p(b_i \mid \theta) = \frac{(2 \pi)^{-q/2}}{\det(Q)^{1/2}}
+    \exp\left(-\tfrac{1}{2} b_i^T Q^{-1} b_i \right),
+    $$
+    
+    \item[Longitudinal likelihood:] 
+    $$
+    \begin{aligned}
+    &p(Y_{ij} \mid \theta, X_i, b_i) =
+    \frac{(2 \pi)^{-d/2}}{\det(R)^{1/2}}
+    \exp\left(-\tfrac{1}{2}
+    \left(Y_{ij} - h(t_{ij}, \psi_i)\right)^T
+    R^{-1}
+    \left(Y_{ij} - h(t_{ij}, \psi_i)\right)
+    \right), \\
+    &\text{with } \psi_i = f(\gamma, X_i, b_i).
+    \end{aligned}
+    $$
+    
+    \item[Semi-Markov likelihood:] 
+    \begin{equation}
+    \begin{aligned}
+    p(\mathcal{T}_i, C_i \mid \theta, X_i, b_i) ={}&
+    \prod_{l=0}^{m_i-1} p\left((T_{i(l+1)}, S_{i(l+1)}) \mid 
+    \theta, X_i, (T_{il}, S_{il}), b_i\right) \\
+    &\exp\left(-\sum_{s : \, (S_{im_i}, s) \in E}
+    \Lambda_i^{k' \mid S_{im_i}} (C_i \mid \theta, X_i, T_{im_i}, b_i)\right).
+    \end{aligned}
+    \label{eq:semi-markov}
+    \end{equation}
+\end{description}
+
+The proof of the expression of the Semi-Markov likelihood
+(\ref{eq:semi-markov}) is provided in Appendix
+\ref{sec:proof-semi-markov}.
+
+It is to be noted that this integral is typically intractable in closed
+form due to the nonlinear nature of the model, necessitating numerical
+approximation methods such as Monte Carlo integration or Laplace
+approximation.
+
+\subsection{Stochastic Gradient Estimation via Fisher Identity}
+
+Several optimization methods adapted from the nonlinear mixed-effects
+literature can be applied, including Stochastic EM
+\citep{kuhn2004coupling}, Laplace approximation
+\citep{wolfinger1993laplace}, Gauss-Hermite quadrature, stochastic
+gradient ascent with Robbins--Monro updates
+\citep{robbins1951stochastic}, and MCMC-based approximations such as
+Metropolis--Hastings and Hamiltonian Monte Carlo. These strategies are
+implemented in software such as \textbf{JMBayes}
+\citep{jmbayes22024,rizopoulos2020package}. Another approach requiring
+mild regularity assumptions on the log marginal likelihood, but without
+the need for the model to belong in the exponential family, is to
+consider a stochastic gradient ascent scheme
+\citep{caillebotte2025estimation, baey2023efficient} using Fisher's
+identity and following the Robbins-Monro procedure
+\citep{robbins1951stochastic}.
+
+Under interchangeability of integral and differentiation, setting
+\(x = (X, Y, \mathcal{T}, C)\) for convenience, the Fisher identity
+writes: \[
+\nabla_\theta \log \mathcal{L}_\text{marginal}(\theta ; x) = \mathbb{E}_{b \sim p(\cdot \mid x, \theta)} \left(\nabla_\theta \log \mathcal{L}_{\text{full}}(\theta ; x, b)\right).
+\]
+
+This expectation is approximated using Monte Carlo samples from the
+posterior \(p(\cdot \mid x, \theta)\), avoiding the need to evaluate the
+intractable marginal likelihood
+\(\mathcal{L}_\text{marginal}(\theta; x)\). This formulation naturally
+supports stochastic gradient ascent with MCMC-based posterior sampling
+and is amenable to minibatch parallelization across individuals,
+ensuring the convergence to a critical point. The update rule is as
+follows:
+
+\begin{algorithm}[H]
+\caption{Stochastic gradient ascent model inference}
+\label{alg:sgd}
+
+\begin{algorithmic}[1]
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\Require data $x$; initial parameter $\theta_0$; step sizes $(\eta_n)_{n \ge 0}$ with $\sum_n \eta_n = +\infty$, $\sum_n \eta_n^2 < +\infty$; batch size $K$; sampler $p_n^{\mathrm{MCMC}}$; stopping criterion.
+\Statex 
+\While{not converged}
+  \State Draw $b_k \sim p(\cdot \mid x, \theta_n) \approx p_n^\text{MCMC}$.
+  \State $\theta_{n+1} \gets \theta_n + \frac{\eta_n}{K} \sum_{k=1}^K \nabla_\theta \log \mathcal{L} (\theta_n ; x, b_k)$.
+\EndWhile
+\end{algorithmic}
+\end{algorithm}
+
+Preconditioning matrices may also be used, such as the Fisher
+Information Matrix in a natural gradient descent framework, or even
+specialized \textit{optimizers} such as Adam \citep{kingma2014adam},
+NAdam \citep{dozat2016incorporating} or Adagrad
+\citep{duchi2011adaptive}. In particular, the Adam optimizer will be
+later used in our numerical experiments.
+
+\section{Implementation Details} \label{sec:implementation}
+
+The nonlinear joint model is fully implemented in Python, with
+\texttt{PyTorch} and \texttt{NumPy} as its only major dependencies.
+Notably, the stochastic gradient scheme is carried out following
+Algorithm \ref{alg:sgd} and heavily relies on \texttt{PyTorch}'s
+automatic differentiation and broadcasting capabilities
+\citep{paszke2017automatic}.
+
+\paragraph{Posterior Sampling and Parameter Estimation.}
+
+A Metropolis-Hastings sampler is used to simultaneously draw posterior
+samples of the random effects in an efficient way. Adaptive step sizes
+are implemented at the individual level via the Robbins-Monro procedure.
+We favored Metropolis-Hastings over alternatives such as Hamiltonian
+Monte Carlo or Metropolis-within-Gibbs for its simplicity.
+Autocorrelation can be monitored and mitigated by subsampling. The
+acceptance rate is targeted at \(0.234\), which is asymptotically
+optimal for Gaussian proposals in high dimensions
+\citep{gelman1997weak}. Although our posteriors are not Gaussian, this
+rule is simple and effective. Moreover, as the number of longitudinal
+measurements increases (\(m_i \to +\infty\)), posterior distributions
+converge to a multivariate normal (\cite{rizopoulos2008shared}).
+
+\paragraph{Numerical integration.}
+
+Cumulative hazards are computed using Gauss--Legendre quadrature
+\citep{lether1978construction}, which integrates exactly all polynomials
+up to degree \(2n-1\) with \(n\) nodes: \[
+\int_a^b f(t) \, dt \approx \sum_{i=1}^n f(t_i) w_i.
+\] We set \(n = 32\) by default. Since nodes are fixed, integration
+points are cached, using a hash table, outside the backpropagation
+graph, reducing cost and memory. The positivity of the quadrature
+weights ensures stable computation and preserves the positivity of
+integrals.
+
+\paragraph{Simulation of event times.}
+
+Event times are generated by inverting the survival function via a
+bisection search. An exponential random variable is first drawn to
+determine the event threshold. Starting from the initial and censoring
+times, the cumulative hazard is iteratively approximated with
+Gauss--Legendre quadrature until the threshold is reached. This
+procedure naturally incorporates censoring and yields the simulated
+event time.
+
+\paragraph{Covariance matrix parameterization.}
+
+Covariance matrices, needed in both prior and longitudinal likelihoods,
+are expressed through the precision matrix \(P = \Sigma^{-1}\), which
+avoids explicit inverses. We adopt a \emph{log-Cholesky} parametrization
+\(P = L L^T\), where the diagonal entries of \(L\) are parameterized as
+\(L_{ii} = e^{\tilde{L}_{ii}}\). Storing \(\tilde{L}_{ii}\) in log-scale
+ensures uniqueness, stability, and efficient computation of
+\(\log \det P = 2 \, \operatorname{Tr}(\tilde{L})\). This
+parametrization, available in full, diagonal, or scalar form, is well
+suited for automatic differentiation.
+
+\section{Simulation Study} \label{sec:experiments}
+
+To study the robustness of the estimator, we propose a simulation
+example and compute an estimate of the \textit{Root Mean Square Error}
+(RMSE) for each parameter, based on different datasets generated from a
+common underlying distribution.
+
+In parallel, we illustrate the usage of the \texttt{jmstate} package
+through concise code snippets, structured as follows:
+
+\begin{itemize}
+\item Specification of the true underlying model.
+\item Simulation of longitudinal and event data.
+\item Stochastic optimization of the parameters with corresponding diagnostic plots.
+\end{itemize}
+
+\subsection{Model Specification}
+
+The model considered involves three states (See Figure
+\ref{fig:simgraph}), labeled \(0\) (healthy), \(1\) (sick), and \(2\)
+(terminal stage). The allowed transitions are \(0 \rightarrow 1\),
+\(0 \rightarrow 2\), and \(1 \rightarrow 2\), corresponding to a
+biological modeling of the biomarker evolution, where a too rapid
+decrease of the biomarker or a too low value leads to the degradation of
+the patient's health status.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{diagrams/simgraph.pdf}
+\caption{State transition diagram of the multi-state model: transitions are allowed from Healthy ($0$) to Sick ($1$), from Healthy ($0$) to Terminal Stage ($2$), and from Sick ($1$) to Terminal Stage ($2$).}
+\label{fig:simgraph}
+\end{figure}
+
+The regression function is a piecewise affine approximation of a
+bi-exponential curve, with an inflexion point at a fixed known time
+\(\tau = 6\) which may correspond to a drug administration time, causing
+a rupture in the longitudinal behavior while remaining continuous: \[
+h(t, \psi) = \psi_1 + \psi_2 t + \mathds{1}_{t > \tau} (\psi_3 - \psi_2)(t - \tau),
+\] which can be written in Python, after necessary imports, as:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ImportTok{import}\NormalTok{ torch}
+
+\NormalTok{TAU }\OperatorTok{=} \FloatTok{6.0}
+
+\KeywordTok{def}\NormalTok{ reg(t: torch.Tensor, psi: torch.Tensor):}
+\NormalTok{    b, w1, w2 }\OperatorTok{=}\NormalTok{ psi.chunk(}\DecValTok{3}\NormalTok{, dim}\OperatorTok{={-}}\DecValTok{1}\NormalTok{)  }\CommentTok{\# Extract relevant terms}
+
+    \CommentTok{\# psi has shape (n\_chains, n\_individuals, n\_repetitions)}
+    \CommentTok{\# output has shape (n\_chains, n\_individuals, n\_repetitions, 1)}
+    \ControlFlowTok{return}\NormalTok{ (b }\OperatorTok{+}\NormalTok{ w1 }\OperatorTok{*}\NormalTok{ t }\OperatorTok{+}\NormalTok{ (w2 }\OperatorTok{{-}}\NormalTok{ w1) }\OperatorTok{*}\NormalTok{ (t }\OperatorTok{\textgreater{}}\NormalTok{ TAU) }\OperatorTok{*}\NormalTok{ (t }\OperatorTok{{-}}\NormalTok{ TAU)).unsqueeze(}\OperatorTok{{-}}\DecValTok{1}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+Note this python function must accept tensors psi with two or three
+dimensions and return a tensor of dimension
+\(\operatorname{dim}(\text{psi}) + 1\), with a shape whose last
+dimension matches the dimension of the biomarker (here, \(\mathbb{R}^1\)
+so it is equal to \(1\)).
+
+For the link function, the concatenation of \(h\) as well as its partial
+derivative with respect to time is considered and shared across all
+possible transitions:
+\(g = \left(h, \frac{\partial h}{\partial t}\right)\), which is
+efficiently implemented:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{def}\NormalTok{ link(t: torch.Tensor, psi: torch.Tensor):}
+\NormalTok{    b, w1, w2 }\OperatorTok{=}\NormalTok{ psi.chunk(}\DecValTok{3}\NormalTok{, dim}\OperatorTok{={-}}\DecValTok{1}\NormalTok{)}
+
+\NormalTok{    diff }\OperatorTok{=}\NormalTok{ (w2 }\OperatorTok{{-}}\NormalTok{ w1) }\OperatorTok{*}\NormalTok{ (t }\OperatorTok{\textgreater{}}\NormalTok{ TAU)}
+\NormalTok{    val }\OperatorTok{=}\NormalTok{ b }\OperatorTok{+}\NormalTok{ w1 }\OperatorTok{*}\NormalTok{ t }\OperatorTok{+}\NormalTok{ diff }\OperatorTok{*}\NormalTok{ (t }\OperatorTok{{-}}\NormalTok{ TAU)}
+\NormalTok{    der }\OperatorTok{=}\NormalTok{ w1 }\OperatorTok{+}\NormalTok{ diff}
+    \ControlFlowTok{return}\NormalTok{ torch.cat([val.unsqueeze(}\OperatorTok{{-}}\DecValTok{1}\NormalTok{), der.unsqueeze(}\OperatorTok{{-}}\DecValTok{1}\NormalTok{)], dim}\OperatorTok{={-}}\DecValTok{1}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+Additionally, normally distributed covariates \(X\) and exponential
+baseline hazards were considered with a \textit{clock reset}
+specification. The model design is therefore declared as follows:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ImportTok{from}\NormalTok{ jmstate.functions }\ImportTok{import}\NormalTok{ Exponential, gamma\_plus\_b}
+\ImportTok{from}\NormalTok{ jmstate.typedefs }\ImportTok{import}\NormalTok{ ModelDesign}
+
+\CommentTok{\# Survival model specification}
+\NormalTok{surv }\OperatorTok{=}\NormalTok{ \{}
+\NormalTok{    (}\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{): (Exponential(}\FloatTok{0.1}\NormalTok{), link),}
+\NormalTok{    (}\DecValTok{0}\NormalTok{, }\DecValTok{2}\NormalTok{): (Exponential(}\FloatTok{0.01}\NormalTok{), link),}
+\NormalTok{    (}\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{): (Exponential(}\FloatTok{0.2}\NormalTok{), link),}
+\NormalTok{\}}
+
+\CommentTok{\# Model design gathers regression, link and hazard functions}
+\NormalTok{model\_design }\OperatorTok{=}\NormalTok{ ModelDesign(gamma\_plus\_b, reg, surv)}
+\end{Highlighting}
+\end{Shaded}
+
+Furthermore, longitudinal measurements were taken at \(m_i \leq 20\)
+time points, and censoring times were drawn from
+\(C_i \sim \mathcal{U}\left([10, 15]\right)\). Longitudinal observations
+were also truncated at the censoring times.
+
+The model is therefore parameterized in \(\mathbb{R}^{16}\) and the true
+parameters may be defined as follows:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ImportTok{from}\NormalTok{ jmstate.typedefs }\ImportTok{import}\NormalTok{ ModelParams}
+\ImportTok{from}\NormalTok{ jmstate.utils }\ImportTok{import}\NormalTok{ repr\_from\_cov}
+
+\CommentTok{\# Gaussian means}
+\NormalTok{gamma }\OperatorTok{=}\NormalTok{ torch.tensor([}\FloatTok{2.5}\NormalTok{, }\OperatorTok{{-}}\FloatTok{1.3}\NormalTok{, }\FloatTok{0.2}\NormalTok{])}
+
+\CommentTok{\# Covariance matrices}
+\NormalTok{Q }\OperatorTok{=}\NormalTok{ torch.diag(torch.tensor([}\FloatTok{0.6}\NormalTok{, }\FloatTok{0.2}\NormalTok{, }\FloatTok{0.3}\NormalTok{]))}
+\NormalTok{R }\OperatorTok{=}\NormalTok{ torch.tensor([[}\FloatTok{1.7}\NormalTok{]])}
+
+\CommentTok{\# Link parameters}
+\NormalTok{alphas }\OperatorTok{=}\NormalTok{ \{}
+\NormalTok{    (}\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{): torch.tensor([}\OperatorTok{{-}}\FloatTok{0.5}\NormalTok{, }\OperatorTok{{-}}\FloatTok{3.0}\NormalTok{]),}
+\NormalTok{    (}\DecValTok{0}\NormalTok{, }\DecValTok{2}\NormalTok{): torch.tensor([}\OperatorTok{{-}}\FloatTok{1.0}\NormalTok{, }\OperatorTok{{-}}\FloatTok{5.0}\NormalTok{]),}
+\NormalTok{    (}\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{): torch.tensor([}\FloatTok{0.0}\NormalTok{, }\OperatorTok{{-}}\FloatTok{1.2}\NormalTok{]),}
+\NormalTok{\}}
+
+\CommentTok{\# Covariate parameters}
+\NormalTok{betas }\OperatorTok{=}\NormalTok{ \{}
+\NormalTok{    (}\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{): torch.tensor([}\OperatorTok{{-}}\FloatTok{1.3}\NormalTok{]),}
+\NormalTok{    (}\DecValTok{0}\NormalTok{, }\DecValTok{2}\NormalTok{): torch.tensor([}\OperatorTok{{-}}\FloatTok{0.9}\NormalTok{]),}
+\NormalTok{    (}\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{): torch.tensor([}\OperatorTok{{-}}\FloatTok{0.7}\NormalTok{]),}
+\NormalTok{\}}
+
+\CommentTok{\# Instance declaration}
+\NormalTok{real\_params }\OperatorTok{=}\NormalTok{ ModelParams(}
+\NormalTok{    gamma,}
+\NormalTok{    repr\_from\_cov(Q, method}\OperatorTok{=}\StringTok{"diag"}\NormalTok{),}
+\NormalTok{    repr\_from\_cov(R, method}\OperatorTok{=}\StringTok{"ball"}\NormalTok{),}
+\NormalTok{    alphas,}
+\NormalTok{    betas,}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+Note the argument \texttt{method}, which can take values
+\texttt{"full"}, \texttt{"diag"}, or \texttt{"ball"}. It represents the
+chosen parameterisation of the covariance matrices, either unconstrained
+(full), diagonal (diag) or scalar (ball).
+
+\subsection{Data Generation}
+
+With the parameter values defined above, as well as the choice of the
+regression and link functions, we are now able to declare the true base
+model and use it to simulate longitudinal processes and transition
+trajectories, with the help of the following helper function:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ImportTok{from}\NormalTok{ jmstate }\ImportTok{import}\NormalTok{ MultiStateJointModel}
+\ImportTok{from}\NormalTok{ jmstate.typedefs }\ImportTok{import}\NormalTok{ ModelData, SampleData}
+\ImportTok{from}\NormalTok{ torch.distributions }\ImportTok{import}\NormalTok{ MultivariateNormal}
+
+\CommentTok{\# Declares the true underlying model}
+\NormalTok{real\_model }\OperatorTok{=}\NormalTok{ MultiStateJointModel(model\_design, real\_params)}
+
+
+\KeywordTok{def}\NormalTok{ gen\_data(n: }\BuiltInTok{int}\NormalTok{, m: }\BuiltInTok{int}\NormalTok{):}
+    \CommentTok{\# Censoring times}
+\NormalTok{    c }\OperatorTok{=}\NormalTok{ torch.rand(n, }\DecValTok{1}\NormalTok{) }\OperatorTok{*} \DecValTok{5} \OperatorTok{+} \DecValTok{10}
+
+    \CommentTok{\# Covariates}
+\NormalTok{    x }\OperatorTok{=}\NormalTok{ torch.randn(n, }\DecValTok{1}\NormalTok{)}
+
+    \CommentTok{\# Latent and noise distributions}
+\NormalTok{    Q\_dist }\OperatorTok{=}\NormalTok{ MultivariateNormal(torch.zeros(Q.size(}\DecValTok{0}\NormalTok{)), Q)}
+\NormalTok{    R\_dist }\OperatorTok{=}\NormalTok{ MultivariateNormal(torch.zeros(R.size(}\DecValTok{0}\NormalTok{)), R)}
+
+    \CommentTok{\# Individual effects}
+\NormalTok{    b }\OperatorTok{=}\NormalTok{ Q\_dist.sample((n,))}
+\NormalTok{    psi }\OperatorTok{=}\NormalTok{ model\_design.individual\_effects\_fn(gamma, x, b)}
+
+    \CommentTok{\# Generates random evaluations points with a minimum distance}
+\NormalTok{    a }\OperatorTok{=}\NormalTok{ torch.zeros((n, }\DecValTok{1}\NormalTok{))}
+\NormalTok{    b }\OperatorTok{=}\NormalTok{ torch.full((n, }\DecValTok{1}\NormalTok{), }\DecValTok{15}\NormalTok{)}
+\NormalTok{    t }\OperatorTok{=}\NormalTok{ random\_far\_apart(n, m, a, b, }\FloatTok{0.7} \OperatorTok{*}\NormalTok{ b }\OperatorTok{/}\NormalTok{ m)}
+
+    \CommentTok{\# Defines initial state for individuals}
+\NormalTok{    trajectories\_init }\OperatorTok{=}\NormalTok{ [[(}\FloatTok{0.0}\NormalTok{, }\DecValTok{0}\NormalTok{)]] }\OperatorTok{*}\NormalTok{ n}
+
+    \CommentTok{\# Samples trajectories}
+\NormalTok{    sample\_data }\OperatorTok{=}\NormalTok{ SampleData(x, trajectories\_init, psi)}
+\NormalTok{    trajectories }\OperatorTok{=}\NormalTok{ real\_model.sample\_trajectories(sample\_data, c)}
+
+    \CommentTok{\# Samples longitudinal values}
+\NormalTok{    y }\OperatorTok{=}\NormalTok{ model\_design.regression\_fn(t, psi)}
+\NormalTok{    y }\OperatorTok{+=}\NormalTok{ R\_dist.sample(y.shape[:}\DecValTok{2}\NormalTok{])}
+
+    \CommentTok{\# Censors longitudinal measurements exceeding censoring times}
+\NormalTok{    y[t }\OperatorTok{\textgreater{}}\NormalTok{ c] }\OperatorTok{=}\NormalTok{ torch.nan}
+
+    \ControlFlowTok{return}\NormalTok{ x, t, y, trajectories, c}
+
+
+\CommentTok{\# Generate data}
+\NormalTok{data }\OperatorTok{=}\NormalTok{ ModelData(}\OperatorTok{*}\NormalTok{gen\_data(}\DecValTok{1000}\NormalTok{, }\DecValTok{20}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+A short summary of the longitudinal process as well as the trajectories
+is given by the Figure \ref{fig:simulation} below. The function
+\texttt{build\_buckets} was used to determine the number of transitions
+observed in the dataset. Given a list of trajectories, it returns a
+dictionary of transitions as keys and \texttt{Buckets(NamedTuple)} as
+values, containing the individual indices and times of the transitions.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.5\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/simsample.png}
+    \end{minipage}
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \begin{tabular}{|c|c|}
+            \hline
+            \textbf{From $\rightarrow$ To} & \textbf{\# Observations} \\
+            \hline
+            $0 \rightarrow 1$ & 613 \\
+            $0 \rightarrow 2$ & 375 \\
+            $1 \rightarrow 2$ & 592 \\
+            \hline
+        \end{tabular}
+    \end{minipage}
+    \caption{Simulated data: on the left, a sample of longitudinal measurements from $50$ individuals; on the right, observed transitions between states for the full population of $1000$ individuals.
+    \label{fig:simulation}}
+    
+\end{figure}
+
+\subsection{Estimator Convergence}
+
+To illustrate the convergence of the estimator, we examine the
+optimization process for a particular run with \(n = 1000\) (see Figure
+\ref{fig:fitting-plots}), as well as RMSE values computed from
+\(n_\text{runs} = 100\) independent runs on different simulated
+datasets, all generated from the same underlying distribution. The
+results of these simulations are shown in Table
+\ref{tbl:convergence-rmse}.
+
+To fit the model, we first have to define initial parameters, which can
+be particularly important for the optimization process if the model is
+not well-behaved. In the present case, without prior knowledge of the
+true parameters, we zero the values and use the identity matrix for both
+covariance matrices:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Declares initial parameters; zero mean and unit variance}
+\NormalTok{init\_params }\OperatorTok{=}\NormalTok{ ModelParams(}
+\NormalTok{    torch.zeros\_like(gamma),}
+\NormalTok{    repr\_from\_cov(torch.eye(Q.size(}\DecValTok{0}\NormalTok{)), method}\OperatorTok{=}\StringTok{"diag"}\NormalTok{),}
+\NormalTok{    repr\_from\_cov(torch.eye(R.size(}\DecValTok{0}\NormalTok{)), method}\OperatorTok{=}\StringTok{"ball"}\NormalTok{),}
+\NormalTok{    \{k: torch.zeros\_like(v) }\ControlFlowTok{for}\NormalTok{ k, v }\KeywordTok{in}\NormalTok{ alphas.items()\},}
+\NormalTok{    \{k: torch.zeros\_like(v) }\ControlFlowTok{for}\NormalTok{ k, v }\KeywordTok{in}\NormalTok{ betas.items()\},}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+To run the optimization process, we can make use of the \texttt{Fit}
+class that provides a simple interface for choosing the optimizer
+(\texttt{torch.optim.Adam} by default) and set its hyperparameters
+through the \texttt{kwargs} argument. Additionally, a stochastic
+stopping condition based on the first and second moments of the
+parameters' consecutive differences can be easily employed with the
+\texttt{StopParams} class.
+
+Formally: \[
+m_i^{(t)} \gets \beta_i m_i^{(t-1)} + (1 - \beta_i) (\theta^{(t)} - \theta^{(t-1)})^i, \quad \hat{m}_i^{(t)} \coloneqq \frac{m_i^{(t)}}{1 - \beta_i^t},
+\] and the optimization process is terminated when: \[
+\vert \hat{m}_1^{(t)} \vert \leq 10^{-6} + 10^{-1} \sqrt{\hat{m}_2^{(t)}}.
+\]
+
+At last, the \texttt{LogParamsHistory} class can be used to log the
+parameters' history, allowing to monitor the convergence of the
+parameters.
+
+This is all done automatically by executing the \texttt{do} method of
+the model which runs the Markov Chain Monte Carlo (MCMC) algorithm to
+sample from the posterior distribution of the parameters based on the
+inputed data, a list of \texttt{Job} factories (such as fitting,
+logging, stopping, or even prediction once the model is fitted). It
+optionnaly returns metrics collected by the \texttt{Job} factories. The
+hyperparameters such as the target acceptance rate, the number of
+chains, the warmup period or the subsample parameter are automatically
+set based on the \texttt{job\_factories} provided but can be overriden:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ImportTok{from}\NormalTok{ jmstate.jobs }\ImportTok{import}\NormalTok{ Fit, LogParamsHistory, ParamStop}
+
+\CommentTok{\# Declares initial model}
+\NormalTok{model }\OperatorTok{=}\NormalTok{ MultiStateJointModel(model\_design, init\_params)}
+
+\CommentTok{\# Runs optimization process}
+\NormalTok{metrics }\OperatorTok{=}\NormalTok{ model.do(  }\CommentTok{\# Metrics object}
+\NormalTok{    data,}
+\NormalTok{    job\_factories}\OperatorTok{=}\NormalTok{[}
+\NormalTok{        Fit(lr}\OperatorTok{=}\FloatTok{0.5}\NormalTok{, fused}\OperatorTok{=}\VariableTok{True}\NormalTok{),}
+\NormalTok{        ParamStop(rtol}\OperatorTok{=}\FloatTok{0.1}\NormalTok{),}
+\NormalTok{        LogParamsHistory(),  }\CommentTok{\# Returns a list of ModelParams}
+\NormalTok{    ],}
+\NormalTok{    max\_iterations}\OperatorTok{=}\DecValTok{500}\NormalTok{,}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+Although not demonstrated here, the model also supports gradient
+clipping, scheduling, stacking multiple other stopping criteria based on
+likelihood or gradient magnitude, penalized likelihood, as well as
+covariate selection. For more details, please refer to the official
+documentation of the \texttt{jmstate} package.
+
+The following figure shows the evolution of the parameters during the
+optimization process and Table \ref{tbl:convergence-rmse} summarizes the
+accuracy of the inferred parameters.
+
+\begin{figure}[H]
+    \centering
+    \vspace{-1.6em}
+    \begin{subfigure}{0.3\textwidth}
+        \includegraphics[width=0.99\linewidth]{figures/gamma.png}
+        \caption{$\gamma$}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.3\textwidth}
+        \includegraphics[width=0.99\linewidth]{figures/Q.png}
+        \caption{$Q$}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.3\textwidth}
+        \includegraphics[width=0.99\linewidth]{figures/R.png}
+        \caption{$R$}
+    \end{subfigure}
+    \\[-0.2em]
+    \begin{subfigure}{0.3\textwidth}
+        \includegraphics[width=0.99\linewidth]{figures/alphas01.png}
+        \caption{$\alpha^{1 \mid 0}$}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.3\textwidth}
+        \includegraphics[width=0.99\linewidth]{figures/alphas02.png}
+        \caption{$\alpha^{2 \mid 0}$}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.3\textwidth}
+        \includegraphics[width=0.99\linewidth]{figures/alphas12.png}
+        \caption{$\alpha^{2 \mid 1}$}
+    \end{subfigure}
+    \\[-0.2em]
+    \begin{subfigure}{0.3\textwidth}
+        \includegraphics[width=0.99\linewidth]{figures/betas01.png}
+        \caption{$\beta^{1 \mid 0}$}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.3\textwidth}
+        \includegraphics[width=0.99\linewidth]{figures/betas02.png}
+        \caption{$\beta^{2 \mid 0}$}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.3\textwidth}
+        \includegraphics[width=0.99\linewidth]{figures/betas12.png}
+        \caption{$\beta^{2 \mid 1}$}
+    \end{subfigure}
+    
+   \caption{Evolution of the parameters during the optimization of the marginal log-likelihood using stochastic gradient descent. The dotted lines correspond to the true values.}
+    \label{fig:fitting-plots}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lcccc}
+\hline
+Parameter & True value & Mean & Standard error & RMSE \\
+\hline
+$\gamma_1$ & 2.5000 & 2.4960 & 0.0370 & 0.0372 \\
+$\gamma_2$ & -1.3000 & -1.3039 & 0.0257 & 0.0260 \\
+$\gamma_3$ & 0.2000 & 0.1936 & 0.0267 & 0.0275 \\
+$\tilde{Q}_1$ & 0.2554 & 0.2243 & 0.0442 & 0.0540 \\
+$\tilde{Q}_2$ & 0.8047 & 0.8009 & 0.0260 & 0.0263 \\
+$\tilde{Q}_3$ & 0.6020 & 0.6001 & 0.0276 & 0.0277 \\
+$\tilde{R}$ & -0.2653 & -0.2684 & 0.0083 & 0.0089 \\
+$\alpha_1^{1 \mid 0}$ & -0.5000 & -0.49997 & 0.0486 & 0.0486 \\
+$\alpha_2^{1 \mid 0}$ & -3.0000 & -2.9962 & 0.0800 & 0.0801 \\
+$\alpha_1^{2 \mid 0}$ & -1.0000 & -0.9990 & 0.0847 & 0.0847 \\
+$\alpha_2^{2 \mid 0}$ & -5.0000 & -4.9897 & 0.1191 & 0.1196 \\
+$\alpha_1^{2 \mid 1}$ & 0.0000 & 0.0011 & 0.0327 & 0.0327 \\
+$\alpha_2^{2 \mid 1}$ & -1.2000 & -1.2045 & 0.0429 & 0.0432 \\
+$\beta^{1 \mid 0}$ & -1.3000 & -1.3015 & 0.0501 & 0.0501 \\
+$\beta^{2 \mid 0}$ & -0.9000 & -0.8982 & 0.0670 & 0.0670 \\
+$\beta^{2 \mid 1}$ & -0.7000 & -0.6981 & 0.0551 & 0.0551 \\
+\hline
+\end{tabular}
+\caption{Comparison of true and inferred parameters (up to 4 decimal places). RMSE is computed using the bias-variance identity. \label{tbl:convergence-rmse}}
+
+\end{table}
+
+The algorithm demonstrates good adaptability and robustness, with a
+notably low bias. The fitting is also very quick to perform, in about
+\(10\) to \(15\) seconds per run on an AMD Ryzen 5 5600 processor,
+despite the use of mini-batch optimization and the higher complexity of
+the model induced by the nonlinearity of its functions as well as the
+presence of numerous possible transitions. It is also to be noted that a
+minimum number of observations for each transition is required to ensure
+the stability of the optimization process.
+
+Finally, the convergence patterns shown in Figure
+\ref{fig:fitting-plots} are remarkably smooth, a result due to the
+parallelization of multiple chains and the use of mini-batch
+optimization.
+
+\section{Application to the PAQUID Cohort} \label{sec:paquid}
+
+\subsection{Introduction}
+
+The data used in this section originates from the PAQUID cohort
+\citep{Letenneur1994}, a large prospective population-based study
+initiated in southwestern France in 1988, aimed at understanding the
+determinants and trajectories of aging. A subsample of \(500\)
+individuals was followed over a period of up to \(20\) years
+\citep{Proust-Lima2017}, with repeated measures of cognitive and
+physical health, as well as socio-demographic characteristics. In
+particular, global cognitive functioning was assessed through the
+Mini-Mental State Examination (MMSE, see Figure \ref{fig:paquid}), while
+physical dependency was evaluated using the HIER scale, which classifies
+subjects into four ordered states (see Figure \ref{fig:hiergraph}):
+\(0\) (no dependency), \(1\) (mild dependency), \(2\) (moderate
+dependency), and \(3\) (severe dependency). In this work, we focus on
+the association between cognitive decline and the progression of
+physical dependency by jointly modeling the longitudinal trajectory of
+MMSE scores and the transitions between the four HIER states using a
+joint multi-state model. More specifically, the state of an individual
+\(i\) at a given time \(t\) is defined as the highest HIER dependency
+score between trial entry and \(t\). This approach allows us to
+characterize the dynamic interrelationship between cognitive and
+physical aging processes within a unified statistical framework.
+
+\subsection{Model Specification}
+
+Since the inference of the transition specific parameters requires one
+to have observed those said transitions, the state graph was determined
+based on the dataset, using the \texttt{build\_buckets} function.
+Moreover, both time and longitudinal values were normalized in
+\([-1, 1]\). This technique ensured stable and fast convergence of the
+optimization process by keeping all parameters on roughly the same
+scale.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.5\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/mmse.png}
+    \end{minipage}
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \begin{tabular}{|c|c|}
+            \hline
+            \textbf{From $\rightarrow$ To} & \textbf{\# Observations} \\
+            \hline
+            $0 \rightarrow 1$ & 85 \\
+            $1 \rightarrow 2$ & 135 \\
+            $2 \rightarrow 3$ & 86 \\
+            $0 \rightarrow 2$ & 44 \\
+            $1 \rightarrow 3$ & 15 \\
+            $0 \rightarrow 3$ & 11 \\
+            \hline
+        \end{tabular}
+    \end{minipage}
+    \caption{On the left, each light gray line represents one of the $500$ observed sequences of (normalized) MMSE scores, and three functional clusters are also represented; on the right, observed transitions between states.\label{fig:paquid}}
+    
+\end{figure}
+
+Therefore, the chosen transition graph is as follows, and only allows
+monotonic transitions from a lower level of physical dependency to a
+higher one.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{diagrams/hiergraph.pdf}
+\caption{Schematic representation of the four ordered HIER states, with possible transitions. HIER quantifies physical dependency ($0$: no dependency to $3$: severe dependency) \citep{Proust-Lima2017}.}
+\label{fig:hiergraph}
+\end{figure}
+
+We consider an exponential baseline hazard model for transitions, with a
+\textit{clock reset} specification. The parameters of these exponential
+baseline hazards are jointly optimized with the model parameters by
+passing a list of \texttt{base\_hazard.parameters()} to the
+\texttt{extra} argument of the \texttt{ModelParams} constructor.
+Moreover, the \texttt{betas} parameter group uses a single shared
+parameter for all transitions, imposing a particular substructure on the
+model, where \(\forall (k, k') \in E, \, \beta^{k' \mid k} = \beta\).
+This is achieved by passing the same tensor for every transition:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Will be cloned before fitting sharing same memory address}
+\NormalTok{shared\_beta }\OperatorTok{=}\NormalTok{ torch.zeros(}\DecValTok{2}\NormalTok{)}
+\NormalTok{init\_betas }\OperatorTok{=}\NormalTok{ \{key: shared\_beta }\ControlFlowTok{for}\NormalTok{ key }\KeywordTok{in}\NormalTok{ buckets\} }
+\end{Highlighting}
+\end{Shaded}
+
+In the light of Figure \ref{fig:paquid}, the regression and link
+functions were taken to be scaled and shifted hyperbolic tangents such
+that the normalized MMSE score always has a value of \(1\) when
+\(t \to -\infty\) and is not increasing: \[
+\begin{cases}
+h(t, \psi) = g(t, \psi) = \psi_1 \tanh\left(\frac{\psi_3 - t}{\psi_2}\right) + (1 - \psi_1) \\
+\psi = 
+\begin{pmatrix}
+\sigma(\gamma_1 + b_1) \\
+\exp(\gamma_2 + b_2) \\
+\gamma_3 + b_3
+\end{pmatrix}, \quad \sigma(z) = \frac{1}{1 + e^{-z}}
+\end{cases}
+\]
+
+The function \(f\) is therefore implemented as:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{def}\NormalTok{ f(}
+\NormalTok{    gamma: torch.Tensor }\OperatorTok{|} \VariableTok{None}\NormalTok{,}
+\NormalTok{    x: torch.Tensor }\OperatorTok{|} \VariableTok{None}\NormalTok{,}
+\NormalTok{    b: torch.Tensor,}
+\NormalTok{):}
+\NormalTok{    psi }\OperatorTok{=}\NormalTok{ cast(torch.Tensor, gamma) }\OperatorTok{+}\NormalTok{ b}
+\NormalTok{    psi[..., }\DecValTok{0}\NormalTok{] }\OperatorTok{=}\NormalTok{ psi[..., }\DecValTok{0}\NormalTok{].sigmoid()}
+\NormalTok{    psi[..., }\DecValTok{1}\NormalTok{] }\OperatorTok{=}\NormalTok{ psi[..., }\DecValTok{1}\NormalTok{].exp()}
+    \ControlFlowTok{return}\NormalTok{ psi}
+\end{Highlighting}
+\end{Shaded}
+
+Please note that type hints are not mandatory, but help with code
+completion and static type checking; this is the right signature as
+covariates and populational parameters are passed as optional arguments
+that may be \texttt{None}.
+
+At last, an individual covariates correspond to a pair of binary
+variables indicating wheter or not the individual has a diploma and is a
+male
+\(\left(\mathds{1}_\text{CEP}(i), \mathds{1}_\text{male}(i)\right) \in \{0, 1\}^2\).
+
+\subsection{Results}
+
+\subsubsection{Inference}
+
+Fitting was performed using \(80\%\) of the data, with the remaining
+\(20\%\) used for testing. With no \textit{a priori} for the covariance
+matrices, the \texttt{full} option was selected. The model was fitted
+using the \texttt{Fit} class with a learning rate of \(0.5\) and the
+\texttt{Adam} optimizer. The optimization process was run for until
+convergence based on the same criterion as the simulation study with a
+lower tolerance of \(5\%\), which was obtained after a little less than
+\(500\) iterations with \(10\) parallel chains.
+
+Before displaying the fitted parameters, the Fisher Information Matrix
+was computed with the \texttt{ComputeFIM} \texttt{Job} factory
+implementing the method described in \cite{baey2023efficient}, directly
+taking into account shared parameters:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ImportTok{from}\NormalTok{ jmstate.jobs }\ImportTok{import}\NormalTok{ ComputeFIM}
+
+\CommentTok{\# Returns the metrics for the FIM, and stores them internally}
+\NormalTok{model.do(  }\CommentTok{\# Uses fitting data if no data is provided}
+\NormalTok{    job\_factories}\OperatorTok{=}\NormalTok{ComputeFIM(),  }\CommentTok{\# No need to wrap in a list}
+\NormalTok{    max\_iterations}\OperatorTok{=}\DecValTok{100}\NormalTok{,  }\CommentTok{\# Number of samples is n\_chains * 100}
+\NormalTok{) }
+\end{Highlighting}
+\end{Shaded}
+
+The standard errors were then computed as the square root of the
+diagonal of the inverse of the Fisher Information Matrix with the
+\texttt{model.stderror} property. The results are summarized in Table
+\ref{tbl:paquid-fit}.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lcc|lcc}
+\hline
+Parameter & Inferred value & Standard error & Parameter & Inferred value & Standard error \\
+\hline
+$\gamma_1$ & 2.6898 & 0.0561 & $\gamma_2$ & 0.2626 & 0.0137 \\
+$\gamma_3$ & 1.3485 & 0.0025 & $\tilde{Q}_1$ & -0.5428 & 0.0429 \\
+$\tilde{Q}_2$ & 0.8452 & 0.1068 & $\tilde{Q}_3$ & 0.5970 & 0.0448 \\
+$\tilde{Q}_4$ & 0.0041 & 0.1309 & $\tilde{Q}_5$ & -2.0407 & 0.1149 \\
+$\tilde{Q}_6$ & 0.2357 & 0.0458 & $\tilde{R}$ & 2.1921 & 0.0135 \\
+$\alpha^{3 \mid 1}$ & -4.1011 & 1.1296 & $\alpha^{1 \mid 0}$ & 0.5156 & 2.5595 \\
+$\alpha^{2 \mid 1}$ & -1.5068 & 1.6333 & $\alpha^{2 \mid 0}$ & -2.9875 & 2.3893 \\
+$\alpha^{3 \mid 2}$ & -2.7624 & 0.9352 & $\alpha^{3 \mid 0}$ & -6.2268 & 4.0880 \\
+$\beta_1$ & -0.0267 & 0.5393 & $\beta_2$ & 0.1223 & 0.6959 \\
+\hline
+\end{tabular}
+\caption{Inferred parameters and their estimated standard deviations (up to 4 decimal places).\label{tbl:paquid-fit}}
+
+\end{table}
+
+Notably, the estimated standard errors are consistent with the number of
+observations per transition, with larger standard errors for transitions
+with fewer observations. Therefore, parameters with too few observations
+should be interpreted with caution, if at all. The linear covariate
+parameters also exhibit large standard errors, which indicates the
+coefficients are not significative in this setting.
+
+The association parameters \(\alpha\) being negative, we can infer that
+cognitive decline is associated with an increase in physical dependency.
+
+\subsubsection{Dynamic Prediction}
+
+Using the \(n_\text{test} = 100\) individuals not included in the model
+fitting, we performed dynamic prediction with the
+\texttt{PredictTrajectories} \texttt{Job}. For each individual,
+longitudinal measurements and trajectories were truncated at various
+times \(t\), and predictions were made for future time points
+\(u \geq t\) beyond the truncation. Accuracy was then assessed by
+comparing the most likely predicted state with the true state at each
+corresponding future time point \(u\), as illustrated in Figure
+\ref{fig:paquid-acc}.
+
+Formally, the prediction function \(\xi_u\) is defined by Example
+\ref{ex:state-at-time-t}, and the accuracy measure at time \(t\) for
+predicted states \((s_i)_i\) is defined as: \[
+\text{accuracy}(u) \coloneqq \frac{1}{n_\text{test}} \sum_{i=1}^{n_\text{test}} \mathds{1}_{\xi_{u \wedge C_i}(\tau_i, \kappa_i, \mathcal{T}_i^*) = s_i}.
+\]
+
+Although \(\mathcal{T}_i^*\) is unkown, the quantity
+\(\xi_{u \wedge C_i}(\tau_i, \kappa_i, \mathcal{T}_i^*)\) may be
+computed based on the censored trajectories. However, incorporating
+censoring times into prediction functions relies on information that is,
+in principle, not available at prediction time. Nevertheless, this
+inclusion is necessary to ensure fairness in accuracy metrics, since
+individuals who are not censored are generally more likely to have
+progressed to more advanced states of physical dependency than those who
+are censored.
+
+\begin{minipage}{0.5\textwidth}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/accuracy.png}
+\caption{Accuracy of the predicted state at each time point with respect to the true state for different truncation times.}
+\label{fig:paquid-acc}
+\end{figure}
+\end{minipage}
+\hfill
+\begin{minipage}{0.45\textwidth}
+Here, the initial drops correspond to the truncation times, before which the accuracy is always $100\%$. 
+
+\bigbreak
+
+As expected from dynamic predictions, the accuracy increases as more data is available, therefore when the truncation time grows. We also observe that the longer the prediction horizon, the lower the accuracy of the predictions.
+
+\end{minipage}
+
+\section{Conclusion} \label{sec:conclusion}
+
+We presented \texttt{jmstate}, a Python package for joint modeling of
+nonlinear longitudinal biomarkers and multi-state survival processes.
+The framework unifies both components on arbitrary directed graphs,
+extending classical models to Markov and semi-Markov settings and
+supporting nonlinear submodels. Inference is implemented with scalable
+stochastic gradient methods.
+
+Simulation studies confirmed robust parameter recovery, and an
+application to the PAQUID cohort highlighted the ability to capture the
+interplay between cognitive decline and physical dependency.
+
+Since the model may potentially involve many transitions and therefore a
+large number of parameters, a strategy of parameter sharing across
+transitions could help reduce the overall number of parameters. This is
+especially beneficial in settings with limited data for certain
+transitions, or when biological or clinical knowledge suggests similar
+effects across multiple transitions. Parameter sharing improves
+statistical efficiency, reduces overfitting, and facilitates model
+interpretability.
+
+Future directions include a spline-based parametrization of baseline
+hazards to allow for nonparametric estimation. This approach is
+particularly useful when the true baseline hazard is expected to be
+complex or non-monotonic, or when parametric forms (such as exponential
+or Weibull) may be too restrictive and lead to model misspecification.
+
+Another promising direction is the development of efficient
+visualization tools for multi-state trajectories and dynamic
+predictions. Interactive representations of individual event histories,
+transition probabilities, and longitudinal biomarker evolution would
+greatly facilitate model interpretation and communication of results to
+applied researchers.
+
+\section*{Funding}
+
+This work was partially funded by the Stat4Plant project
+ANR-20-CE45-0012.
+
+\section*{Acknowledgments}
+
+The authors would like to thank Jean-Benoist Leger for helpful
+discussions.
+
+\newpage
+
+\appendix
+
+\section{Correctness  of Algorithm \ref{alg:trajcetory-sim}} \label{sec:proof-trajectory-sim}
+
+\begin{proof}
+
+First consider the case $t_i^\text{surv} = -\infty$. Let $t > T_{i\ell_i}$:
+$$
+\begin{aligned}
+\mathbb{P}(T_{i(\ell_i+1)} > t \mid T_{i\ell_i}, S_{i\ell_i}) &= \mathbb{P}(\bigcap_{s : \, (E_{i(\ell_i-1)}, s) \in E} T_{i(\ell_i+1)}^s > t \mid T_{i\ell_i}, S_{i\ell_i}), \\
+&= \prod_{s : \, (S_{i\ell_i}, s) \in E} \mathbb{P}(T_{i(\ell_i+1)}^s > t \mid T_{i\ell_i}, S_{i\ell_i}), \\
+&= \exp \Big(-\sum_{s : \, (S_{i\ell_i}, s) \in E} \Lambda_i^{s \mid S_{i(\ell_i-1)}}\big(t \mid \theta, X_i, T_{i\ell_i}, b_i)\Big).
+\end{aligned}
+$$
+
+Furthermore:
+$$
+\begin{aligned}
+&\mathbb{P}(S_{i(\ell_i+1)} \mid T_{i(\ell_i+1)} = t, T_{i\ell_i}, S_{i\ell_i}) \\
+&\propto p(\{ T_{i(\ell_i+1)}^{S_{i(\ell_i+1)}} = t \} \cap \bigcap_{\substack{s : \, (S_{i\ell_i}, s) \in E, \\ s \neq S_{i(\ell_i+1)}}} \{ T_{i(\ell_i+1)}^s \geq t \} \mid T_{i\ell_i}, S_{i\ell_i}), \\
+&= \lambda_i^{S_{i(\ell_i+1)} \mid S_{i\ell_i}}\big(t \mid \theta, X_i, T_{i\ell_i}, b_i) \exp \Big(-\sum_{s : \, (S_{i\ell_i}, s) \in E} \Lambda_i^{s \mid S_{i\ell_i}}\big(t \mid \theta, X_i, T_{i\ell_i}, b_i)\Big).
+\end{aligned}
+$$
+
+Combining both, we retrieve the same joint density as in formula \ref{eq:joint-semi-markov}. 
+
+If $t_i^\text{surv} > -\infty$, using the Chasles relation \ref{rel:chasles}, one can also check that both densities are equal. Note that the condtioning only affects the first transition, as the next time $\forall \ell_i > 0, \, T_{i\ell_i} \geq t_i^\text{surv} \implies \forall \ell_i > 0, \, T_{i\ell_i} \vee t_i^\text{surv} = T_{i\ell_i}$.
+
+\end{proof}
+
+\section{Expression of the Semi-Markov likelihood} \label{sec:proof-semi-markov}
+
+\begin{proof}
+
+The proof is short and relies on the fact that, using the Semi-Markovian assumption \ref{ass:semi-markov}:
+$$
+\begin{aligned}
+p\left((T_{i(l+1)}, S_{i(l+1)})_{0 \leq l \leq m_i - 1} \mid \theta, X_i, b_i\right) &= \prod_{l=0}^{m_i - 1} p\left((T_{i(l+1)}, S_{i(l+1)}) \mid \theta, X_i, (T_{il'}, S_{il'})_{l' \leq l}, b_i\right), \\
+&= \prod_{l=0}^{m_i - 1} p\left((T_{i(l+1)}, S_{i(l+1)}) \mid \theta, X_i, (T_{il}, S_{il}), b_i\right). \\
+\end{aligned}
+$$
+
+On the other hand, the probability that no additional event is observed between $T_{im_i}$ and $C_i$ is $1$ if the last state reached is absorbing, and otherwise:
+$$
+\mathbb{P}(T_{i (m_i+1)} > C_i \mid \theta, X_i, (T_{im_i}, S_{im_i}), b_i) = \exp\left(-\sum_{s : \, (S_{im_i}, s) \in E} \Lambda_i^{s \mid S_{im_i}}(C_i \mid \theta, X_i, T_{im_i}, b_i)\right),
+$$
+and so we recover the formula cited above with the convention that an empty sum is $0$.
+
+\end{proof}
+
+
+  \bibliography{sources.bib}
+
+
+
+\end{document}
