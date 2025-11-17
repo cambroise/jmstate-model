@@ -665,8 +665,9 @@ NAdam \citep{dozat2016incorporating} or Adagrad
 later used in our numerical experiments.
 
 \section{Dynamic prediction}
+The simulation of individual trajectories using Algorithm~\ref{alg:trajcetory-sim} enables prediction in the multi-state joint modeling framework. Specifically, predictions are derived from simulated event trajectories, allowing for individualized risk assessment and forecasting of future states or event times based on a subject's observed biomarker and event history. This approach generalizes classical dynamic prediction by leveraging the rich structure of multi-state processes and the joint distribution of longitudinal and event data.
 
-Suppose we are interested in some quantity of interest derived from a given trajectory:
+Suppose we are interested in some functional of the true (unobserved) future trajectory,
 \[
 \chi^*(\mathcal{T}_i^*) \in \mathbb{Y},
 \]
@@ -737,65 +738,86 @@ The associated value $\chi_{\mathbb{A}}^*(\mathcal{T}_i^*)$ thus represents the 
 Other practical applications may include finding the expected number of edges in some given trajectory, the number of times an individual has returned in a specific state, the expected time between transitions\dots
 
 
-\section{Dynamic Prediction}
-\label{sec:prediction}
-
-The simulation of individual trajectories using Algorithm~\ref{alg:trajcetory-sim} enables prediction in the multi-state joint modeling framework. Specifically, predictions are derived from simulated event trajectories, allowing for individualized risk assessment and forecasting of future states or event times based on a subject's observed biomarker and event history. This approach generalizes classical dynamic prediction by leveraging the rich structure of multi-state processes and the joint distribution of longitudinal and event data.
-
-Predictions are constructed by simulating possible future trajectories for a new individual $i$, conditional on their observed history. Let $\tau_i$ be a stopping time adapted to the filtration $\mathcal{F}_{in} = \sigma(T_{i0}, S_{i0}, \dots, T_{in}, S_{in})$, and let $\kappa_i = \inf \{ n \in \mathbb{N} : \mathbb{P}(\tau_i = +\infty \mid \mathcal{F}_{in}) = 1 \}$ be a second stopping time. Assume that
-$$
-\mathbb{P}(\min(\tau_i, \kappa_i) < +\infty) = 1.
-$$
-Here, $\tau_i$ represents the time at which an event of interest occurs for individual $i$, while $\kappa_i$ is the time at which it becomes certain that the event will not occur (e.g., due to absorption or censoring). Thus, it is almost surely possible to simulate each individual's trajectory up to the event or censoring time.
-
-Let $\bar{\mathbb{N}} = \mathbb{N} \cup \{+\infty\}$, and consider $\xi$ a function taking values in some space $\mathbb{Y}$:
-$$
-\begin{aligned}
-\xi: \quad &\bigcup_{n \in \bar{\mathbb{N}}} (\mathbb{R} \times V)^n \longrightarrow \mathbb{Y} \\
-&\mathcal{T}_i^* \longmapsto \xi(\mathcal{T}_i^*) = \xi\left((T_{il}, S_{il})_{l \leq \min(\tau_i, \kappa_i)}\right)
-\end{aligned}
-$$
-This function $\xi$ is assumed to (almost surely) depend only on the initial segment of the trajectory up to $\min(\tau_i, \kappa_i)$. Thus, during simulation, it is unnecessary to generate the entire trajectory if the event or absorption occurs earlier. Applications include the distributions of states at any time, transition times, return times, sojourn times, hitting times, and other relevant predictive quantities.
-
-Predictions are performed by integrating over the posterior distribution of the latent random effects $b_i$ given the observed history $\mathcal{H}_i(t)$. The predictive distribution for future transitions (for example, the probability of occupying state $k'$ at time $u > t$ for an individual currently in state $k$) is given by:
-$$
-\pi_{k'|k}(u \mid t, \mathcal{H}_i(t)) = \Pr(S_i(u) = k' \mid S_i(t) = k, \mathcal{H}_i(t)),
-$$
-which can be estimated by simulating future trajectories using Algorithm~\ref{alg:trajcetory-sim}, sampling $b_i$ from its posterior, and calculating empirical frequencies or expected values of functionals $\xi$ of interest.
-
-\medskip
-
-The following are examples of possible $\xi$ functions that illustrate typical prediction targets in the multi-state framework:
-
-\begin{example}[State at time $t$] \label{ex:state-at-time-t}
-Let $G = (V, E)$ be a directed acyclic graph, $t \in \mathbb{R}$ a fixed time, and $\mathbb{Y} = V$ the set of possible states. Let $\tau_i = \inf \{ n \in \mathbb{N} : T_{in} \geq t \text{ or } S_{in} \text{ is absorbing} \}$. Clearly, $\tau_i \leq \operatorname{depth}(G) < +\infty$. Then, set $\xi_t(\mathcal{T}_i^*) = S_{i\tau_i}$, which corresponds to the state of individual $i$ at time $t$.
-\end{example}
-
-\begin{example}[Hitting time] \label{ex:hitting-time}
-Let $G = (V, E)$ be a directed acyclic graph, $\mathbb{A} \subset V$ a non-empty subset of states, and $\mathbb{Y} = \mathbb{R} \cup \{ +\infty \}$. For any two non-empty sets $\mathbb{A}, \, \mathbb{B} \subset V$, we write $\mathbb{A} \rightsquigarrow \mathbb{B}$ if there exists a path from $\mathbb{A}$ to $\mathbb{B}$ in $G$. Let $\tau_i = \inf \{ n \in \mathbb{N} : S_{in} \in \mathbb{A} \}$, with the convention $\inf \emptyset = +\infty$. Then, $\kappa_i = \inf \{ n \in \mathbb{N} : \{ S_{in} \} \not \rightsquigarrow \mathbb{A} \}$ and $\min(\tau_i, \kappa_i) \leq \operatorname{depth}(G) < +\infty$. Finally, $\xi_{\mathbb{A}}(\mathcal{T}_i^*) = \mathds{1}_{\tau_i < +\infty} T_{i\tau_i} + \mathds{1}_{\tau_i = +\infty} \tau_i$ represents the hitting time for the set $\mathbb{A}$.
-\end{example}
-
-\medskip
-
-Other prediction targets include:
-\begin{itemize}
-  \item State-occupancy probabilities at a future time: $\Pr(S_i(u) = k')$,
-  \item Cumulative transition probabilities: $\Pr(T_i^{(k,k')} \leq u)$,
-  \item Expected residual sojourn time: $\mathbb{E}[T_i^{(k,k')} - t]$,
-  \item Distribution of hitting times or return times to specific states.
-\end{itemize}
-
-These quantities can be estimated by simulating $M$ future trajectories conditional on the observed history, and averaging the value of $\xi$ over the simulated samples. For example, the probability of being in state $k'$ at time $u$ is estimated by the empirical frequency:
-$$
-\widehat{\pi}_{k'|k}(u \mid t, \mathcal{H}_i(t))
-= \frac{1}{M}\sum_{m=1}^M
-\mathds{1}\{S_i^{(m)}(u)=k'\mid S_i^{(m)}(t)=k\},
-$$
-where $S_i^{(m)}(\cdot)$ denotes the $m$th simulated trajectory.
-
-\medskip
-
 This simulation-based dynamic prediction framework generalizes classical approaches from single-event joint models to the multi-state context. It enables individualized forecasting of future state occupancy, event risks, sojourn times, and other clinically relevant outcomes, fully exploiting the subject's observed biomarker trajectory and event history. In Section~\ref{sec:paquid}, we demonstrate its application to forecasting dependency trajectories in the PAQUID cohort.
+
+
+
+% \section{Dynamic prediction} 
+% \label{sec:prediction}
+
+% The simulation of individual trajectories using Algorithm~\ref{alg:trajcetory-sim} enables dynamic prediction in the multi-state joint modeling framework. Predictions are obtained by simulating future event trajectories conditional on the subject’s observed biomarker history and past transitions. This simulation-based approach generalizes classical joint-model prediction by leveraging the full multi-state structure of the event process.
+
+% Suppose the prediction target is a functional of the unobserved future trajectory,
+% \[
+% \chi^*(\mathcal{T}_i^*) \in \mathbb{Y},
+% \]
+% where $\mathbb{Y}$ is an arbitrary measurable space. Typical quantities of interest include: 
+% the state occupied at a future time $u$, the time to reach a subset of states, return times, sojourn times, or the number of transitions occurring within a given horizon.
+
+% As in classical dynamic prediction, inference is conditional on the available information up to a prediction time $t$, namely the longitudinal history $\mathcal{Y}_i(t)$ and the observed portion of the trajectory $\mathcal{T}_i(t)$. In contrast with single-event joint models, the conditional distribution of the entire future trajectory is not analytically tractable in the multi-state setting. However, Algorithm~\ref{alg:trajcetory-sim} provides an exact simulation mechanism for $\mathcal{T}_i^*$, which enables Monte Carlo evaluation of any prediction functional depending on a finite initial segment of the trajectory.
+
+% \begin{assumption}[Finite-time prediction functionals]
+% \label{ass:simulatable_new}
+% There exist a measurable function
+% \[
+% \chi : \bigcup_{n\ge 1} (\mathbb{R} \times \mathbb{S})^n \rightarrow \mathbb{Y}
+% \]
+% and a stopping time $\tau_i$ with respect to the filtration 
+% $\mathcal{F}_{in} = \sigma((T_{i\ell}, S_{i\ell})_{\ell \le n})$ such that
+% \[
+% \chi^*(\mathcal{T}_i^*) = 
+% \chi\big( (T_{i\ell}, S_{i\ell})_{\ell \le \tau_i} \big),
+% \qquad 
+% \mathbb{P}(\tau_i < \infty)=1.
+% \]
+% \end{assumption}
+
+% Under Assumption~\ref{ass:simulatable_new}, prediction proceeds by repeatedly simulating future transitions until $\tau_i$ and evaluating $\chi$ on each simulated sample,
+% \[
+% \hat{\chi}_i 
+% = \frac{1}{B} \sum_{b=1}^B 
+% \chi\!\left(\mathcal{T}_i^{(b)}\right),
+% \qquad
+% \mathcal{T}_i^{(b)} \sim 
+% \mathscr{L}(\mathcal{T}_i^* \mid \mathcal{Y}_i(t), \mathcal{T}_i(t)).
+% \]
+
+% \paragraph{Examples of prediction targets.}
+
+% \begin{example}[State at a future time $u > t$] 
+% Let 
+% \[
+% \tau_i 
+% = \inf\{\ell : T_{i\ell} \ge u \text{ or } S_{i\ell} \text{ absorbing}\},
+% \]
+% and define $\chi^*(\mathcal{T}_i^*) = S_{i,\tau_i}$. 
+% Monte Carlo simulation directly provides the distribution of $S_i(u)$.
+% \end{example}
+
+% \begin{example}[Hitting time of a subset of states]
+% Let $\mathbb{A}\subset \mathbb{S}$ and define
+% \[
+% \tau_i 
+% = \inf\{\ell : S_{i\ell} \in \mathbb{A} 
+% \ \text{or}\ 
+% S_{i\ell} \not\rightsquigarrow \mathbb{A}\},
+% \]
+% where $\rightsquigarrow$ denotes graph reachability.  
+% The prediction functional is
+% \[
+% \chi_{\mathbb{A}}^*(\mathcal{T}_i^*) =
+% \begin{cases}
+% T_{i,\tau_i}, & S_{i,\tau_i} \in \mathbb{A},\\[0.2em]
+% +\infty, & \text{otherwise}.
+% \end{cases}
+% \]
+% \end{example}
+
+% Other prediction quantities handled by the same framework include cumulative transition probabilities, expected number of transitions before absorption, and residual sojourn times under semi-Markov dynamics. Because simulations are drawn from the posterior distribution of the latent random effects, uncertainty in both the biomarker trajectory and the event history is naturally propagated.
+
+% \medskip
+
+% This simulation-based dynamic prediction strategy extends classical approaches for single-event joint models to the general multi-state setting. It enables individualized forecasts of future state occupancy, transition risks, sojourn times, and other clinically relevant summaries. In Section~\ref{sec:paquid}, we illustrate this approach through prediction of future dependency states in the PAQUID cohort.
 
 
 \section{Simulation Study}
